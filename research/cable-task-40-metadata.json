@@ -1,0 +1,347 @@
+{
+  "unit": "mm",
+  "algorithmKey": "lp_bend_3d",
+  "algorithmName": "LP_Bend_3D 三维管线路径规划算法",
+  "algorithmSource": "project2_service",
+  "objectives": [
+    {
+      "itemType": "objective",
+      "itemCode": "LAY_MAINTAINABILITY_MAX",
+      "itemName": "维护可达性最大",
+      "direction": "max",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "score",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "objective_metric",
+      "ruleExpression": "max(maintainabilityScore)",
+      "operatorCode": "maximize",
+      "targetField": "maintainabilityScore",
+      "referenceField": "",
+      "sourceCodes": [
+        "LAY_MAINTAINABILITY_MAX"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "LAY_CABLE_LENGTH_MIN",
+      "itemName": "线缆路径长度最小",
+      "direction": "min",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "m",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "objective_metric",
+      "ruleExpression": "min(cablePathLength)",
+      "operatorCode": "minimize",
+      "targetField": "cablePathLength",
+      "referenceField": "",
+      "sourceCodes": [
+        "LAY_CABLE_LENGTH_MIN"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "MFG_ASSEMBLY_EFFICIENCY_MAX",
+      "itemName": "装配效率最大",
+      "direction": "max",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "score",
+      "discipline": "manufacturing",
+      "disciplineName": "制造",
+      "ruleType": "objective_metric",
+      "ruleExpression": "max(assemblyEfficiencyScore)",
+      "operatorCode": "maximize",
+      "targetField": "assemblyEfficiencyScore",
+      "referenceField": "",
+      "sourceCodes": [
+        "MFG_ASSEMBLY_EFFICIENCY_MAX"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "AERO_ENVELOPE_IMPACT_MIN",
+      "itemName": "对舱门外形包络影响最小",
+      "direction": "min",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "score",
+      "discipline": "aero",
+      "disciplineName": "气动",
+      "ruleType": "objective_metric",
+      "ruleExpression": "min(envelopeImpactScore)",
+      "operatorCode": "minimize",
+      "targetField": "envelopeImpactScore",
+      "referenceField": "",
+      "sourceCodes": [
+        "AERO_ENVELOPE_IMPACT_MIN"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "LAY_INTERFERENCE_RISK_MIN",
+      "itemName": "线缆与液压管干涉风险最小",
+      "direction": "min",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "risk",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "objective_metric",
+      "ruleExpression": "min(interferenceRisk)",
+      "operatorCode": "minimize",
+      "targetField": "interferenceRisk",
+      "referenceField": "",
+      "sourceCodes": [
+        "LAY_INTERFERENCE_RISK_MIN"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "itemType": "constraint",
+      "itemCode": "STR_INTERFACE_FIXED",
+      "itemName": "铰链、锁机构、作动器接口位置不可更改",
+      "direction": "fixed",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "structure",
+      "disciplineName": "结构",
+      "ruleType": "boundary_lock",
+      "ruleExpression": "interfacePoints = baselineInterfacePoints",
+      "operatorCode": "equal",
+      "targetField": "interfacePoints",
+      "referenceField": "baselineInterfacePoints",
+      "sourceCodes": [
+        "STR_INTERFACE_FIXED"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+      "itemName": "线缆不得穿越结构禁布区域",
+      "direction": "avoid",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "geometry_intersection",
+      "ruleExpression": "intersect(cableRouteGeometry, structureForbiddenZones) = false",
+      "operatorCode": "none_intersect",
+      "targetField": "cableRouteGeometry",
+      "referenceField": "structureForbiddenZones",
+      "sourceCodes": [
+        "LAY_FORBIDDEN_ZONE_AVOID"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+      "itemName": "线缆与结构/运动件最小间隙",
+      "direction": "&gt;=",
+      "weight": 5,
+      "limitValue": 40,
+      "numericValue": 40.0,
+      "unit": "mm",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "",
+      "ruleExpression": "minCablePipeClearance &gt;= CABLE_PIPE_CLEARANCE",
+      "operatorCode": "",
+      "targetField": "",
+      "referenceField": "",
+      "sourceCodes": [
+        "LAY_PIPE_CLEARANCE_LIMIT",
+        "LAY_CLEARANCE_LIMIT"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "MFG_CLAMP_INSTALLABLE",
+      "itemName": "管夹/线夹可安装",
+      "direction": "meet",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "manufacturing",
+      "disciplineName": "制造",
+      "ruleType": "installability_check",
+      "ruleExpression": "clampInstallability = pass",
+      "operatorCode": "pass",
+      "targetField": "clampInstallability",
+      "referenceField": "",
+      "sourceCodes": [
+        "MFG_CLAMP_INSTALLABLE"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+      "itemName": "线夹间距不超过上限",
+      "direction": "&lt;=",
+      "weight": 5,
+      "limitValue": "30",
+      "numericValue": 30.0,
+      "unit": "mm",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "clearance_check",
+      "ruleExpression": "actualServiceMargin &gt;= SERVICE_MARGIN",
+      "operatorCode": "greater_equal",
+      "targetField": "actualServiceMargin",
+      "referenceField": "SERVICE_MARGIN",
+      "sourceCodes": [
+        "LAY_CLAMP_SPACING_LIMIT"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+      "itemName": "线缆弯曲半径满足要求",
+      "direction": "&gt;=",
+      "weight": 5,
+      "limitValue": 50,
+      "numericValue": 50.0,
+      "unit": "mm",
+      "discipline": "layout",
+      "disciplineName": "布局",
+      "ruleType": "radius_check",
+      "ruleExpression": "actualCableBendRadius &gt;= CABLE_BEND_RADIUS",
+      "operatorCode": "greater_equal",
+      "targetField": "actualCableBendRadius",
+      "referenceField": "CABLE_BEND_RADIUS",
+      "sourceCodes": [
+        "LAY_CABLE_BEND_RADIUS_LIMIT",
+        "MFG_BEND_RADIUS_LIMIT"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "AERO_OUTER_ENVELOPE",
+      "itemName": "管线与附件不得超出舱门外形包络",
+      "direction": "&lt;=",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "mm",
+      "discipline": "aero",
+      "disciplineName": "气动",
+      "ruleType": "envelope_check",
+      "ruleExpression": "routeEnvelope inside doorOuterEnvelope",
+      "operatorCode": "inside_or_equal",
+      "targetField": "routeEnvelope",
+      "referenceField": "doorOuterEnvelope",
+      "sourceCodes": [
+        "AERO_OUTER_ENVELOPE"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "MFG_TOOL_ACCESS",
+      "itemName": "工具操作空间满足要求",
+      "direction": "meet",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "manufacturing",
+      "disciplineName": "制造",
+      "ruleType": "accessibility_check",
+      "ruleExpression": "toolAccessStatus = pass",
+      "operatorCode": "pass",
+      "targetField": "toolAccessStatus",
+      "referenceField": "",
+      "sourceCodes": [
+        "MFG_TOOL_ACCESS"
+      ]
+    }
+  ],
+  "constraintParams": {
+    "minClearanceMm": 40.0,
+    "minBendRadiusMm": 50.0,
+    "clampSpacingMaxMm": 30.0,
+    "serviceMarginMinMm": 30.0,
+    "avoidForbiddenZones": true,
+    "enforceBoundary": true,
+    "endpointsFixed": true
+  },
+  "gridShape": [
+    12,
+    12,
+    8
+  ],
+  "gridUnitMm": 50.0,
+  "pipes": [
+    {
+      "name": "管路 1",
+      "color": "#e14b4b",
+      "outerDiameterMm": 9.53,
+      "innerDiameterMm": 7.73,
+      "bendRadiusMm": 50.0
+    },
+    {
+      "name": "管路 2",
+      "color": "#2f80ed",
+      "outerDiameterMm": 9.53,
+      "innerDiameterMm": 7.73,
+      "bendRadiusMm": 50.0
+    },
+    {
+      "name": "管路 3",
+      "color": "#24a148",
+      "outerDiameterMm": 9.53,
+      "innerDiameterMm": 7.73,
+      "bendRadiusMm": 50.0
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "障碍物 1",
+      "color": "#7b8794",
+      "alpha": 1.0,
+      "solid": true
+    },
+    {
+      "name": "障碍物 2",
+      "color": "#7b8794",
+      "alpha": 1.0,
+      "solid": true
+    },
+    {
+      "name": "障碍物 3",
+      "color": "#7b8794",
+      "alpha": 1.0,
+      "solid": true
+    }
+  ],
+  "walls": [
+    {
+      "name": "floor",
+      "color": "#83b9e8",
+      "alpha": 0.16
+    },
+    {
+      "name": "left",
+      "color": "#83b9e8",
+      "alpha": 0.16
+    },
+    {
+      "name": "back",
+      "color": "#83b9e8",
+      "alpha": 0.16
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "generatedDuringPackaging": true,
+  "request": {
+    "taskId": null,
+    "modelName": "aero_pipe_kriging.pkl",
+    "fixedParams": {
+      "pipeDiameter": 9.53,
+      "totalHorizontal": 600.0,
+      "totalVertical": 300.0,
+      "centerlineStep": 5.0
+    },
+    "variables": {
+      "L1": {
+        "lower": 50.0,
+        "upper": 550.0,
+        "step": 1.0
+      },
+      "L2": {
+        "lower": 50.0,
+        "upper": 300.0,
+        "step": 1.0
+      },
+      "R": {
+        "lower": 20.0,
+        "upper": 80.0,
+        "step": 1.0
+      },
+      "theta1": {
+        "lower": 30.0,
+        "upper": 150.0,
+        "step": 1.0
+      },
+      "theta2": {
+        "lower": 30.0,
+        "upper": 150.0,
+        "step": 1.0
+      }
+    },
+    "algorithm": {
+      "type": "differential_evolution",
+      "maxIterations": 20,
+      "populationSize": 8,
+      "seed": 42
+    }
+  },
+  "response": {
+    "status": "SUCCESS",
+    "bestSolution": {
+      "L1": 58.0,
+      "L2": 65.0,
+      "theta1": 147.0,
+      "theta2": 148.0,
+      "R": 37.0,
+      "predictedStress": 196.373154
+    },
+    "candidates": [
+      {
+        "L1": 58.0,
+        "L2": 65.0,
+        "theta1": 147.0,
+        "theta2": 148.0,
+        "R": 37.0,
+        "predictedStress": 196.373154,
+        "rank": 1,
+        "feasible": true
+      },
+      {
+        "L1": 57.0,
+        "L2": 55.0,
+        "theta1": 145.0,
+        "theta2": 147.0,
+        "R": 37.0,
+        "predictedStress": 196.707751,
+        "rank": 2,
+        "feasible": true
+      },
+      {
+        "L1": 55.0,
+        "L2": 83.0,
+        "theta1": 149.0,
+        "theta2": 147.0,
+        "R": 38.0,
+        "predictedStress": 197.033509,
+        "rank": 3,
+        "feasible": true
+      },
+      {
+        "L1": 59.0,
+        "L2": 70.0,
+        "theta1": 147.0,
+        "theta2": 148.0,
+        "R": 38.0,
+        "predictedStress": 197.282651,
+        "rank": 4,
+        "feasible": true
+      },
+      {
+        "L1": 55.0,
+        "L2": 77.0,
+        "theta1": 147.0,
+        "theta2": 147.0,
+        "R": 38.0,
+        "predictedStress": 197.499715,
+        "rank": 5,
+        "feasible": true
+      },
+      {
+        "L1": 54.0,
+        "L2": 70.0,
+        "theta1": 146.0,
+        "theta2": 145.0,
+        "R": 38.0,
+        "predictedStress": 198.023199,
+        "rank": 6,
+        "feasible": true
+      },
+      {
+        "L1": 56.0,
+        "L2": 97.0,
+        "theta1": 149.0,
+        "theta2": 150.0,
+        "R": 38.0,
+        "predictedStress": 198.029572,
+        "rank": 7,
+        "feasible": true
+      },
+      {
+        "L1": 56.0,
+        "L2": 64.0,
+        "theta1": 145.0,
+        "theta2": 147.0,
+        "R": 39.0,
+        "predictedStress": 198.952374,
+        "rank": 8,
+        "feasible": true
+      },
+      {
+        "L1": 57.0,
+        "L2": 68.0,
+        "theta1": 144.0,
+        "theta2": 147.0,
+        "R": 37.0,
+        "predictedStress": 199.004367,
+        "rank": 9,
+        "feasible": true
+      },
+      {
+        "L1": 59.0,
+        "L2": 58.0,
+        "theta1": 146.0,
+        "theta2": 143.0,
+        "R": 38.0,
+        "predictedStress": 199.285573,
+        "rank": 10,
+        "feasible": true
+      }
+    ],
+    "history": [
+      {
+        "iteration": 1,
+        "bestStress": 232.743647
+      },
+      {
+        "iteration": 2,
+        "bestStress": 232.743647
+      },
+      {
+        "iteration": 3,
+        "bestStress": 232.743647
+      },
+      {
+        "iteration": 4,
+        "bestStress": 232.743647
+      },
+      {
+        "iteration": 5,
+        "bestStress": 232.743647
+      },
+      {
+        "iteration": 6,
+        "bestStress": 230.0916
+      },
+      {
+        "iteration": 7,
+        "bestStress": 230.0916
+      },
+      {
+        "iteration": 8,
+        "bestStress": 211.780991
+      },
+      {
+        "iteration": 9,
+        "bestStress": 202.320478
+      },
+      {
+        "iteration": 10,
+        "bestStress": 202.320478
+      },
+      {
+        "iteration": 11,
+        "bestStress": 202.320478
+      },
+      {
+        "iteration": 12,
+        "bestStress": 201.683484
+      },
+      {
+        "iteration": 13,
+        "bestStress": 201.683484
+      },
+      {
+        "iteration": 14,
+        "bestStress": 201.683484
+      },
+      {
+        "iteration": 15,
+        "bestStress": 199.004367
+      },
+      {
+        "iteration": 16,
+        "bestStress": 199.004367
+      },
+      {
+        "iteration": 17,
+        "bestStress": 197.033509
+      },
+      {
+        "iteration": 18,
+        "bestStress": 197.033509
+      },
+      {
+        "iteration": 19,
+        "bestStress": 197.033509
+      },
+      {
+        "iteration": 20,
+        "bestStress": 196.373154
+      }
+    ],
+    "iterations": 20,
+    "modelName": "aero_pipe_kriging.pkl",
+    "modelType": "Kriging / Gaussian Process",
+    "objectiveName": "predictedStress",
+    "objectiveUnit": "MPa",
+    "errorMessage": ""
+  },
+  "source": "python/project2/app/services/surrogate_solver.py",
+  "modelSource": "python/project2/models/aero_pipe_kriging.pkl",
+  "note": "本组候选方案由代理模型按固定输入预先计算，独立于任务 31 和 38。浏览器不会按当前参数重新求解，候选方案未经新的 CAD 建模或 ANSYS 仿真验证。"
+}

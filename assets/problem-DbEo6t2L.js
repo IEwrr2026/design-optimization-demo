@@ -1,0 +1,1 @@
+import{C as t}from"./index-C2rK4J_V.js";function m(r){return t({url:"/qms/problem/list",method:"get",params:r})}function o(r){return t({url:"/qms/problem/"+r,method:"get"})}function u(r){return t({url:"/qms/problem",method:"put",data:r})}export{o as g,m as l,u};

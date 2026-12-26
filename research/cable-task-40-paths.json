@@ -1,0 +1,855 @@
+{
+  "status": "SUCCESS",
+  "statusLabel": "求解完成",
+  "solverName": "LP_Bend_3D MILP/PuLP/CBC",
+  "solverStatus": "Optimal",
+  "algorithmKey": "lp_bend_3d",
+  "algorithmCode": "lp_bend_3d",
+  "algorithmSource": "project2_service",
+  "algorithmName": "LP_Bend_3D 三维管线路径规划算法",
+  "gridShape": [
+    12,
+    12,
+    8
+  ],
+  "gridUnitMm": 50,
+  "bendWeight": 2,
+  "pipeOuterDiameterMm": 9.53,
+  "pipeInnerDiameterMm": 7.73,
+  "bendRadiusMm": 50,
+  "objectives": [
+    {
+      "itemType": "objective",
+      "itemCode": "LAY_MAINTAINABILITY_MAX",
+      "itemName": "维护可达性最大",
+      "direction": "max",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "score",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_MAINTAINABILITY_MAX"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "LAY_CABLE_LENGTH_MIN",
+      "itemName": "线缆路径长度最小",
+      "direction": "min",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "m",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_CABLE_LENGTH_MIN"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "MFG_ASSEMBLY_EFFICIENCY_MAX",
+      "itemName": "装配效率最大",
+      "direction": "max",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "score",
+      "discipline": "manufacturing",
+      "sourceCodes": [
+        "MFG_ASSEMBLY_EFFICIENCY_MAX"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "AERO_ENVELOPE_IMPACT_MIN",
+      "itemName": "对舱门外形包络影响最小",
+      "direction": "min",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "score",
+      "discipline": "aero",
+      "sourceCodes": [
+        "AERO_ENVELOPE_IMPACT_MIN"
+      ]
+    },
+    {
+      "itemType": "objective",
+      "itemCode": "LAY_INTERFERENCE_RISK_MIN",
+      "itemName": "线缆与液压管干涉风险最小",
+      "direction": "min",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "risk",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_INTERFERENCE_RISK_MIN"
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "itemType": "constraint",
+      "itemCode": "STR_INTERFACE_FIXED",
+      "itemName": "铰链、锁机构、作动器接口位置不可更改",
+      "direction": "fixed",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "structure",
+      "sourceCodes": [
+        "STR_INTERFACE_FIXED"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+      "itemName": "线缆不得穿越结构禁布区域",
+      "direction": "avoid",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_FORBIDDEN_ZONE_AVOID"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+      "itemName": "线缆与结构/运动件最小间隙",
+      "direction": "&gt;=",
+      "weight": 5,
+      "limitValue": 40,
+      "numericValue": 40,
+      "unit": "mm",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_PIPE_CLEARANCE_LIMIT",
+        "LAY_CLEARANCE_LIMIT"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "MFG_CLAMP_INSTALLABLE",
+      "itemName": "管夹/线夹可安装",
+      "direction": "meet",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "manufacturing",
+      "sourceCodes": [
+        "MFG_CLAMP_INSTALLABLE"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+      "itemName": "线夹间距不超过上限",
+      "direction": "&lt;=",
+      "weight": 5,
+      "limitValue": "30",
+      "numericValue": 30,
+      "unit": "mm",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_CLAMP_SPACING_LIMIT"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+      "itemName": "线缆弯曲半径满足要求",
+      "direction": "&gt;=",
+      "weight": 5,
+      "limitValue": 50,
+      "numericValue": 50,
+      "unit": "mm",
+      "discipline": "layout",
+      "sourceCodes": [
+        "LAY_CABLE_BEND_RADIUS_LIMIT",
+        "MFG_BEND_RADIUS_LIMIT"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "AERO_OUTER_ENVELOPE",
+      "itemName": "管线与附件不得超出舱门外形包络",
+      "direction": "&lt;=",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "mm",
+      "discipline": "aero",
+      "sourceCodes": [
+        "AERO_OUTER_ENVELOPE"
+      ]
+    },
+    {
+      "itemType": "constraint",
+      "itemCode": "MFG_TOOL_ACCESS",
+      "itemName": "工具操作空间满足要求",
+      "direction": "meet",
+      "weight": 5,
+      "limitValue": "",
+      "numericValue": null,
+      "unit": "",
+      "discipline": "manufacturing",
+      "sourceCodes": [
+        "MFG_TOOL_ACCESS"
+      ]
+    }
+  ],
+  "objectiveWeights": {
+    "LAY_MAINTAINABILITY_MAX": 5,
+    "LAY_CABLE_LENGTH_MIN": 5,
+    "MFG_ASSEMBLY_EFFICIENCY_MAX": 5,
+    "AERO_ENVELOPE_IMPACT_MIN": 5,
+    "LAY_INTERFERENCE_RISK_MIN": 5
+  },
+  "constraintParams": {
+    "minClearanceMm": 40,
+    "minBendRadiusMm": 50,
+    "clampSpacingMaxMm": 30,
+    "serviceMarginMinMm": 30,
+    "avoidForbiddenZones": true,
+    "enforceBoundary": true,
+    "endpointsFixed": true
+  },
+  "constraintChecks": [
+    {
+      "itemCode": "STR_INTERFACE_FIXED",
+      "itemName": "铰链、锁机构、作动器接口位置不可更改",
+      "name": "铰链、锁机构、作动器接口位置不可更改",
+      "status": "RESERVED",
+      "statusLabel": "待复核",
+      "required": "",
+      "actual": "随求解参数保留",
+      "requirement": "",
+      "value": "随求解参数保留",
+      "description": "",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+      "itemName": "线缆不得穿越结构禁布区域",
+      "name": "线缆不得穿越结构禁布区域",
+      "status": "PASS",
+      "statusLabel": "通过",
+      "required": "avoid",
+      "actual": "no_intersection",
+      "requirement": "avoid",
+      "value": "no_intersection",
+      "description": "路径已避开障碍物网格。",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+      "itemName": "线缆与结构/运动件最小间隙",
+      "name": "线缆与结构/运动件最小间隙",
+      "status": "PASS",
+      "statusLabel": "通过",
+      "required": 40,
+      "actual": 50,
+      "requirement": 40,
+      "value": 50,
+      "description": "",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "MFG_CLAMP_INSTALLABLE",
+      "itemName": "管夹/线夹可安装",
+      "name": "管夹/线夹可安装",
+      "status": "RESERVED",
+      "statusLabel": "待复核",
+      "required": "",
+      "actual": "随求解参数保留",
+      "requirement": "",
+      "value": "随求解参数保留",
+      "description": "",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+      "itemName": "线夹间距不超过上限",
+      "name": "线夹间距不超过上限",
+      "status": "WARN",
+      "statusLabel": "警告",
+      "required": 30,
+      "actual": 550,
+      "requirement": 30,
+      "value": 550,
+      "description": "",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+      "itemName": "线缆弯曲半径满足要求",
+      "name": "线缆弯曲半径满足要求",
+      "status": "PASS",
+      "statusLabel": "通过",
+      "required": 50,
+      "actual": 50,
+      "requirement": 50,
+      "value": 50,
+      "description": "",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "AERO_OUTER_ENVELOPE",
+      "itemName": "管线与附件不得超出舱门外形包络",
+      "name": "管线与附件不得超出舱门外形包络",
+      "status": "RESERVED",
+      "statusLabel": "待复核",
+      "required": "",
+      "actual": "随求解参数保留",
+      "requirement": "",
+      "value": "随求解参数保留",
+      "description": "",
+      "unit": "mm"
+    },
+    {
+      "itemCode": "MFG_TOOL_ACCESS",
+      "itemName": "工具操作空间满足要求",
+      "name": "工具操作空间满足要求",
+      "status": "RESERVED",
+      "statusLabel": "待复核",
+      "required": "",
+      "actual": "随求解参数保留",
+      "requirement": "",
+      "value": "随求解参数保留",
+      "description": "",
+      "unit": "mm"
+    }
+  ],
+  "droppedObjectiveConstraintCodes": [],
+  "pipes": [
+    {
+      "name": "管路 1",
+      "start": [
+        0,
+        0,
+        0
+      ],
+      "end": [
+        11,
+        11,
+        7
+      ],
+      "color": "#e14b4b"
+    },
+    {
+      "name": "管路 2",
+      "start": [
+        0,
+        1,
+        1
+      ],
+      "end": [
+        10,
+        2,
+        6
+      ],
+      "color": "#2f80ed"
+    },
+    {
+      "name": "管路 3",
+      "start": [
+        2,
+        0,
+        7
+      ],
+      "end": [
+        9,
+        10,
+        0
+      ],
+      "color": "#24a148"
+    }
+  ],
+  "obstacles": [
+    {
+      "name": "障碍物 1",
+      "min": [
+        3,
+        3,
+        1
+      ],
+      "max": [
+        5,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "障碍物 2",
+      "min": [
+        7,
+        2,
+        0
+      ],
+      "max": [
+        8,
+        8,
+        2
+      ]
+    },
+    {
+      "name": "障碍物 3",
+      "min": [
+        1,
+        8,
+        2
+      ],
+      "max": [
+        4,
+        10,
+        6
+      ]
+    }
+  ],
+  "boundaryWalls": [
+    "floor",
+    "left",
+    "back"
+  ],
+  "paths": [
+    {
+      "pipeIndex": 0,
+      "name": "管路 1",
+      "color": "#e14b4b",
+      "start": [
+        0,
+        0,
+        0
+      ],
+      "end": [
+        11,
+        11,
+        7
+      ],
+      "points": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          4
+        ],
+        [
+          0,
+          0,
+          5
+        ],
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          7
+        ],
+        [
+          0,
+          1,
+          7
+        ],
+        [
+          0,
+          2,
+          7
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          0,
+          5,
+          7
+        ],
+        [
+          0,
+          6,
+          7
+        ],
+        [
+          0,
+          7,
+          7
+        ],
+        [
+          0,
+          8,
+          7
+        ],
+        [
+          0,
+          9,
+          7
+        ],
+        [
+          0,
+          10,
+          7
+        ],
+        [
+          0,
+          11,
+          7
+        ],
+        [
+          1,
+          11,
+          7
+        ],
+        [
+          2,
+          11,
+          7
+        ],
+        [
+          3,
+          11,
+          7
+        ],
+        [
+          4,
+          11,
+          7
+        ],
+        [
+          5,
+          11,
+          7
+        ],
+        [
+          6,
+          11,
+          7
+        ],
+        [
+          7,
+          11,
+          7
+        ],
+        [
+          8,
+          11,
+          7
+        ],
+        [
+          9,
+          11,
+          7
+        ],
+        [
+          10,
+          11,
+          7
+        ],
+        [
+          11,
+          11,
+          7
+        ]
+      ],
+      "pointCount": 30,
+      "lengthCells": 29,
+      "lengthMm": 1450,
+      "bendCount": 2
+    },
+    {
+      "pipeIndex": 1,
+      "name": "管路 2",
+      "color": "#2f80ed",
+      "start": [
+        0,
+        1,
+        1
+      ],
+      "end": [
+        10,
+        2,
+        6
+      ],
+      "points": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          2,
+          6
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          2,
+          2,
+          6
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          6
+        ],
+        [
+          5,
+          2,
+          6
+        ],
+        [
+          6,
+          2,
+          6
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          8,
+          2,
+          6
+        ],
+        [
+          9,
+          2,
+          6
+        ],
+        [
+          10,
+          2,
+          6
+        ]
+      ],
+      "pointCount": 17,
+      "lengthCells": 16,
+      "lengthMm": 800,
+      "bendCount": 2
+    },
+    {
+      "pipeIndex": 2,
+      "name": "管路 3",
+      "color": "#24a148",
+      "start": [
+        2,
+        0,
+        7
+      ],
+      "end": [
+        9,
+        10,
+        0
+      ],
+      "points": [
+        [
+          2,
+          0,
+          7
+        ],
+        [
+          2,
+          0,
+          6
+        ],
+        [
+          2,
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          4
+        ],
+        [
+          2,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0
+        ],
+        [
+          8,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          9,
+          1,
+          0
+        ],
+        [
+          9,
+          2,
+          0
+        ],
+        [
+          9,
+          3,
+          0
+        ],
+        [
+          9,
+          4,
+          0
+        ],
+        [
+          9,
+          5,
+          0
+        ],
+        [
+          9,
+          6,
+          0
+        ],
+        [
+          9,
+          7,
+          0
+        ],
+        [
+          9,
+          8,
+          0
+        ],
+        [
+          9,
+          9,
+          0
+        ],
+        [
+          9,
+          10,
+          0
+        ]
+      ],
+      "pointCount": 25,
+      "lengthCells": 24,
+      "lengthMm": 1200,
+      "bendCount": 2
+    }
+  ],
+  "totals": {
+    "pipeCount": 3,
+    "lengthMm": 3450,
+    "lengthM": 3.45,
+    "bendCount": 6
+  },
+  "elapsedSeconds": 16.549,
+  "warnings": [],
+  "errorMessage": ""
+}

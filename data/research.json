@@ -1,0 +1,3208 @@
+{
+  "catalog": {
+    "structure": [
+      {
+        "itemType": "objective",
+        "itemCode": "STR_DEFORMATION_RISK_MIN",
+        "itemName": "管线变形碰撞风险最小",
+        "direction": "min",
+        "unit": "risk",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "deformationCollisionRisk",
+        "referenceField": "",
+        "ruleExpression": "min(deformationCollisionRisk)",
+        "executeMode": "reserved",
+        "sortOrder": 10
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "STR_FORBIDDEN_ZONE",
+        "itemName": "结构禁布区域不可穿越",
+        "direction": "avoid",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "geometry_intersection",
+        "operatorCode": "none_intersect",
+        "targetField": "routeGeometry",
+        "referenceField": "structureForbiddenZones",
+        "ruleExpression": "intersect(routeGeometry, structureForbiddenZones)=false",
+        "executeMode": "reserved",
+        "sortOrder": 20
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "STR_INTERFACE_FIXED",
+        "itemName": "铰链、锁机构、作动器接口位置不可更改",
+        "direction": "fixed",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "boundary_lock",
+        "operatorCode": "equal",
+        "targetField": "interfacePoints",
+        "referenceField": "baselineInterfacePoints",
+        "ruleExpression": "interfacePoints=baselineInterfacePoints",
+        "executeMode": "reserved",
+        "sortOrder": 30
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "STR_CLAMP_SUPPORT_VALID",
+        "itemName": "卡箍支撑点结构强度满足要求",
+        "direction": "meet",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "strength_check",
+        "operatorCode": "pass",
+        "targetField": "clampSupportStrength",
+        "referenceField": "requiredSupportStrength",
+        "ruleExpression": "clampSupportStrength>=requiredSupportStrength",
+        "executeMode": "reserved",
+        "sortOrder": 40
+      }
+    ],
+    "layout": [
+      {
+        "itemType": "objective",
+        "itemCode": "LAY_INTERFERENCE_RISK_MIN",
+        "itemName": "线缆与液压管干涉风险最小",
+        "direction": "min",
+        "unit": "risk",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "interferenceRisk",
+        "referenceField": "",
+        "ruleExpression": "min(interferenceRisk)",
+        "executeMode": "reserved",
+        "sortOrder": 10
+      },
+      {
+        "itemType": "objective",
+        "itemCode": "LAY_CABLE_LENGTH_MIN",
+        "itemName": "线缆路径长度最小",
+        "direction": "min",
+        "unit": "m",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "cablePathLength",
+        "referenceField": "",
+        "ruleExpression": "min(cablePathLength)",
+        "executeMode": "reserved",
+        "sortOrder": 20
+      },
+      {
+        "itemType": "objective",
+        "itemCode": "LAY_MAINTAINABILITY_MAX",
+        "itemName": "维护可达性最大",
+        "direction": "max",
+        "unit": "score",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "maximize",
+        "targetField": "maintainabilityScore",
+        "referenceField": "",
+        "ruleExpression": "max(maintainabilityScore)",
+        "executeMode": "reserved",
+        "sortOrder": 30
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+        "itemName": "线缆与液压管保持安全间距",
+        "direction": ">=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": 40,
+        "thresholdValue": 40,
+        "ruleType": "clearance_check",
+        "operatorCode": "greater_equal",
+        "targetField": "minCablePipeClearance",
+        "referenceField": "CABLE_PIPE_CLEARANCE",
+        "ruleExpression": "minCablePipeClearance>=CABLE_PIPE_CLEARANCE",
+        "executeMode": "reserved",
+        "sortOrder": 40
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+        "itemName": "线缆不得穿越结构禁布区域",
+        "direction": "avoid",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "geometry_intersection",
+        "operatorCode": "none_intersect",
+        "targetField": "cableRouteGeometry",
+        "referenceField": "structureForbiddenZones",
+        "ruleExpression": "intersect(cableRouteGeometry, structureForbiddenZones)=false",
+        "executeMode": "reserved",
+        "sortOrder": 50
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+        "itemName": "线缆弯曲半径满足要求",
+        "direction": ">=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": 50,
+        "thresholdValue": 50,
+        "ruleType": "radius_check",
+        "operatorCode": "greater_equal",
+        "targetField": "actualCableBendRadius",
+        "referenceField": "CABLE_BEND_RADIUS",
+        "ruleExpression": "actualCableBendRadius>=CABLE_BEND_RADIUS",
+        "executeMode": "reserved",
+        "sortOrder": 60
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+        "itemName": "线夹间距不超过上限",
+        "direction": "<=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": 250,
+        "thresholdValue": 250,
+        "ruleType": "spacing_check",
+        "operatorCode": "less_equal",
+        "targetField": "actualClampSpacing",
+        "referenceField": "CLAMP_SPACING",
+        "ruleExpression": "actualClampSpacing<=CLAMP_SPACING",
+        "executeMode": "reserved",
+        "sortOrder": 70
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "LAY_SERVICE_MARGIN_LIMIT",
+        "itemName": "检修空间满足要求",
+        "direction": ">=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": 30,
+        "thresholdValue": 30,
+        "ruleType": "clearance_check",
+        "operatorCode": "greater_equal",
+        "targetField": "actualServiceMargin",
+        "referenceField": "SERVICE_MARGIN",
+        "ruleExpression": "actualServiceMargin>=SERVICE_MARGIN",
+        "executeMode": "reserved",
+        "sortOrder": 80
+      }
+    ],
+    "aero": [
+      {
+        "itemType": "objective",
+        "itemCode": "AERO_ENVELOPE_IMPACT_MIN",
+        "itemName": "对舱门外形包络影响最小",
+        "direction": "min",
+        "unit": "score",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "envelopeImpactScore",
+        "referenceField": "",
+        "ruleExpression": "min(envelopeImpactScore)",
+        "executeMode": "reserved",
+        "sortOrder": 10
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "AERO_OUTER_ENVELOPE",
+        "itemName": "管线与附件不得超出舱门外形包络",
+        "direction": "<=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "envelope_check",
+        "operatorCode": "inside_or_equal",
+        "targetField": "routeEnvelope",
+        "referenceField": "doorOuterEnvelope",
+        "ruleExpression": "routeEnvelope inside doorOuterEnvelope",
+        "executeMode": "reserved",
+        "sortOrder": 20
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "AERO_DOOR_GAP_CLEARANCE",
+        "itemName": "不影响舱门缝隙和开闭间隙",
+        "direction": "meet",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "clearance_check",
+        "operatorCode": "pass",
+        "targetField": "doorGapStatus",
+        "referenceField": "",
+        "ruleExpression": "doorGapStatus=pass",
+        "executeMode": "reserved",
+        "sortOrder": 30
+      }
+    ],
+    "hydraulic": [
+      {
+        "itemType": "objective",
+        "itemCode": "HYD_STRESS_MIN",
+        "itemName": "最大等效应力最小",
+        "direction": "min",
+        "unit": "MPa",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "maxEquivalentStress",
+        "referenceField": "",
+        "ruleExpression": "min(maxEquivalentStress)",
+        "executeMode": "reserved",
+        "sortOrder": 10
+      },
+      {
+        "itemType": "objective",
+        "itemCode": "HYD_DEFORMATION_MIN",
+        "itemName": "最大变形量最小",
+        "direction": "min",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "maxDeformation",
+        "referenceField": "",
+        "ruleExpression": "min(maxDeformation)",
+        "executeMode": "reserved",
+        "sortOrder": 20
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "HYD_STRESS_LIMIT",
+        "itemName": "最大等效应力不超过许用应力",
+        "direction": "<=",
+        "unit": "MPa",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "strength_check",
+        "operatorCode": "less_equal",
+        "targetField": "maxEquivalentStress",
+        "referenceField": "allowableStress",
+        "ruleExpression": "maxEquivalentStress<=allowableStress",
+        "executeMode": "reserved",
+        "sortOrder": 30
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "HYD_DEFORMATION_LIMIT",
+        "itemName": "最大变形量不超过允许变形",
+        "direction": "<=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "deformation_check",
+        "operatorCode": "less_equal",
+        "targetField": "maxDeformation",
+        "referenceField": "allowableDeformation",
+        "ruleExpression": "maxDeformation<=allowableDeformation",
+        "executeMode": "reserved",
+        "sortOrder": 40
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "HYD_MIN_BEND_RADIUS",
+        "itemName": "液压管弯曲半径不小于下限",
+        "direction": ">=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": 20,
+        "thresholdValue": 20,
+        "ruleType": "radius_check",
+        "operatorCode": "greater_equal",
+        "targetField": "PIPE_BEND_RADIUS",
+        "referenceField": "minPipeBendRadius",
+        "ruleExpression": "PIPE_BEND_RADIUS>=minPipeBendRadius",
+        "executeMode": "reserved",
+        "sortOrder": 50
+      }
+    ],
+    "manufacturing": [
+      {
+        "itemType": "objective",
+        "itemCode": "MFG_PROCESS_COMPLEXITY_MIN",
+        "itemName": "管线制造加工复杂度最小",
+        "direction": "min",
+        "unit": "score",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "minimize",
+        "targetField": "processComplexityScore",
+        "referenceField": "",
+        "ruleExpression": "min(processComplexityScore)",
+        "executeMode": "reserved",
+        "sortOrder": 10
+      },
+      {
+        "itemType": "objective",
+        "itemCode": "MFG_ASSEMBLY_EFFICIENCY_MAX",
+        "itemName": "装配效率最大",
+        "direction": "max",
+        "unit": "score",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "objective_metric",
+        "operatorCode": "maximize",
+        "targetField": "assemblyEfficiencyScore",
+        "referenceField": "",
+        "ruleExpression": "max(assemblyEfficiencyScore)",
+        "executeMode": "reserved",
+        "sortOrder": 20
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "MFG_BEND_RADIUS_LIMIT",
+        "itemName": "弯曲半径满足制造下限",
+        "direction": ">=",
+        "unit": "mm",
+        "weight": 50,
+        "limitValue": 20,
+        "thresholdValue": 20,
+        "ruleType": "radius_check",
+        "operatorCode": "greater_equal",
+        "targetField": "bendRadius",
+        "referenceField": "manufacturingMinBendRadius",
+        "ruleExpression": "bendRadius>=manufacturingMinBendRadius",
+        "executeMode": "reserved",
+        "sortOrder": 30
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "MFG_CLAMP_INSTALLABLE",
+        "itemName": "管夹/线夹可安装",
+        "direction": "meet",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "installability_check",
+        "operatorCode": "pass",
+        "targetField": "clampInstallability",
+        "referenceField": "",
+        "ruleExpression": "clampInstallability=pass",
+        "executeMode": "reserved",
+        "sortOrder": 40
+      },
+      {
+        "itemType": "constraint",
+        "itemCode": "MFG_TOOL_ACCESS",
+        "itemName": "工具操作空间满足要求",
+        "direction": "meet",
+        "unit": "",
+        "weight": 50,
+        "limitValue": "",
+        "thresholdValue": "",
+        "ruleType": "accessibility_check",
+        "operatorCode": "pass",
+        "targetField": "toolAccessStatus",
+        "referenceField": "",
+        "ruleExpression": "toolAccessStatus=pass",
+        "executeMode": "reserved",
+        "sortOrder": 50
+      }
+    ]
+  },
+  "variableCatalog": {
+    "structure": [],
+    "aero": [],
+    "manufacturing": [],
+    "layout": [
+      {
+        "subtaskCode": "cable_pipe_layout",
+        "variableCode": "CABLE_ROUTE_SIDE",
+        "variableName": "线缆布置侧别",
+        "variableType": "enum",
+        "defaultValue": "upper",
+        "initialValue": "upper",
+        "lowerBound": "upper",
+        "upperBound": "outer",
+        "stepValue": "",
+        "unit": ""
+      },
+      {
+        "subtaskCode": "cable_pipe_layout",
+        "variableCode": "CABLE_PIPE_CLEARANCE",
+        "variableName": "线缆与液压管最小隔离距离",
+        "variableType": "continuous",
+        "defaultValue": 40,
+        "initialValue": 40,
+        "lowerBound": 20,
+        "upperBound": 80,
+        "stepValue": 1,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "cable_pipe_layout",
+        "variableCode": "CABLE_OFFSET",
+        "variableName": "线缆相对液压管中心线偏移距离",
+        "variableType": "continuous",
+        "defaultValue": 60,
+        "initialValue": 60,
+        "lowerBound": 30,
+        "upperBound": 120,
+        "stepValue": 1,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "cable_pipe_layout",
+        "variableCode": "CABLE_BEND_RADIUS",
+        "variableName": "线缆最小弯曲半径",
+        "variableType": "continuous",
+        "defaultValue": 50,
+        "initialValue": 50,
+        "lowerBound": 30,
+        "upperBound": 120,
+        "stepValue": 1,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "cable_pipe_layout",
+        "variableCode": "CLAMP_SPACING",
+        "variableName": "线夹/管夹布置间距",
+        "variableType": "continuous",
+        "defaultValue": 180,
+        "initialValue": 180,
+        "lowerBound": 100,
+        "upperBound": 250,
+        "stepValue": 5,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "cable_pipe_layout",
+        "variableCode": "SERVICE_MARGIN",
+        "variableName": "检修操作预留空间",
+        "variableType": "continuous",
+        "defaultValue": 40,
+        "initialValue": 40,
+        "lowerBound": 30,
+        "upperBound": 100,
+        "stepValue": 1,
+        "unit": "mm"
+      }
+    ],
+    "hydraulic": [
+      {
+        "subtaskCode": "hydraulic_impact",
+        "variableCode": "PIPE_L1",
+        "variableName": "L1 第一段直管长度",
+        "variableType": "continuous",
+        "defaultValue": 300,
+        "initialValue": 300,
+        "lowerBound": 50,
+        "upperBound": 550,
+        "stepValue": 1,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "hydraulic_impact",
+        "variableCode": "PIPE_L2",
+        "variableName": "L2 第二段直管长度",
+        "variableType": "continuous",
+        "defaultValue": 150,
+        "initialValue": 150,
+        "lowerBound": 50,
+        "upperBound": 300,
+        "stepValue": 1,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "hydraulic_impact",
+        "variableCode": "PIPE_BEND_RADIUS",
+        "variableName": "R 两处弯管圆角半径",
+        "variableType": "continuous",
+        "defaultValue": 30,
+        "initialValue": 30,
+        "lowerBound": 20,
+        "upperBound": 80,
+        "stepValue": 1,
+        "unit": "mm"
+      },
+      {
+        "subtaskCode": "hydraulic_impact",
+        "variableCode": "PIPE_THETA_1",
+        "variableName": "theta1 第一处弯曲角度",
+        "variableType": "continuous",
+        "defaultValue": 110,
+        "initialValue": 110,
+        "lowerBound": 30,
+        "upperBound": 150,
+        "stepValue": 1,
+        "unit": "deg"
+      },
+      {
+        "subtaskCode": "hydraulic_impact",
+        "variableCode": "PIPE_THETA_2",
+        "variableName": "theta2 第二处弯曲角度",
+        "variableType": "continuous",
+        "defaultValue": 120,
+        "initialValue": 120,
+        "lowerBound": 30,
+        "upperBound": 150,
+        "stepValue": 1,
+        "unit": "deg"
+      }
+    ]
+  },
+  "subtasks": [
+    {
+      "subtaskCode": "hydraulic_impact",
+      "subtaskName": "液压弯管抗冲击性能优化",
+      "description": "围绕最大等效应力、最大变形和弯曲半径约束构建代理模型优化任务。",
+      "objectives": [],
+      "constraints": []
+    },
+    {
+      "subtaskCode": "cable_pipe_layout",
+      "subtaskName": "线缆管路布局设计",
+      "description": "围绕路径长度、干涉风险、间距、弯曲半径、线夹间距和检修空间构建路径规划任务。",
+      "objectives": [],
+      "constraints": []
+    }
+  ],
+  "faultPipeParameters": {
+    "parameterSetId": 1,
+    "sourceParameterSetId": null,
+    "taskId": null,
+    "setCode": "HP-PIPE-SEG-001",
+    "setName": "HP-PIPE-SEG-001 原始设计参数",
+    "faultSegmentName": "HP-PIPE-SEG-001",
+    "materialName": "不锈钢",
+    "sourceType": "fallback_snapshot",
+    "isDefault": "1",
+    "remark": "管段设计基准参数。编号 1 仅用于当前浏览器的任务关联。",
+    "items": [
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "MATERIAL_NAME",
+        "paramName": "材料",
+        "paramValue": "不锈钢",
+        "paramUnit": "",
+        "valueType": "text",
+        "formulaText": "",
+        "description": "管段材料名称",
+        "sortOrder": 10
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "MATERIAL_DENSITY",
+        "paramName": "密度",
+        "paramValue": "7750",
+        "paramUnit": "kg*m^-3",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "材料密度",
+        "sortOrder": 20
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "THERMAL_EXPANSION_COEFFICIENT",
+        "paramName": "热膨胀系数",
+        "paramValue": "1.7E-05",
+        "paramUnit": "C^-1",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "热膨胀系数",
+        "sortOrder": 30
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "YOUNG_MODULUS",
+        "paramName": "杨氏模量",
+        "paramValue": "1.93E+11",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "弹性模量",
+        "sortOrder": 40
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "POISSON_RATIO",
+        "paramName": "泊松比",
+        "paramValue": "0.31",
+        "paramUnit": "",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "泊松比",
+        "sortOrder": 50
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "BULK_MODULUS",
+        "paramName": "体积模量",
+        "paramValue": "1.693E+11",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "体积模量",
+        "sortOrder": 60
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "SHEAR_MODULUS",
+        "paramName": "剪切模量",
+        "paramValue": "7.3664E+10",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "剪切模量",
+        "sortOrder": 70
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "TENSILE_YIELD_STRENGTH",
+        "paramName": "拉伸屈服强度",
+        "paramValue": "2.07E+08",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "拉伸屈服强度，可作为许用应力来源",
+        "sortOrder": 80
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "COMPRESSIVE_YIELD_STRENGTH",
+        "paramName": "压缩屈服强度",
+        "paramValue": "2.07E+08",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "压缩屈服强度",
+        "sortOrder": 90
+      },
+      {
+        "itemId": null,
+        "paramGroup": "material",
+        "groupName": "材料属性",
+        "paramCode": "TENSILE_ULTIMATE_STRENGTH",
+        "paramName": "拉伸极限强度",
+        "paramValue": "5.86E+08",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "拉伸极限强度",
+        "sortOrder": 100
+      },
+      {
+        "itemId": null,
+        "paramGroup": "geometry",
+        "groupName": "管段几何参数",
+        "paramCode": "PIPE_OUTER_DIAMETER",
+        "paramName": "管道外径",
+        "paramValue": "9.53",
+        "paramUnit": "mm",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "当前设计管道外径",
+        "sortOrder": 110
+      },
+      {
+        "itemId": null,
+        "paramGroup": "geometry",
+        "groupName": "管段几何参数",
+        "paramCode": "PIPE_WALL_THICKNESS",
+        "paramName": "管道壁厚",
+        "paramValue": "0.9",
+        "paramUnit": "mm",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "当前设计管道壁厚",
+        "sortOrder": 120
+      },
+      {
+        "itemId": null,
+        "paramGroup": "geometry",
+        "groupName": "管段几何参数",
+        "paramCode": "PIPE_INNER_DIAMETER",
+        "paramName": "管道内径",
+        "paramValue": "7.73",
+        "paramUnit": "mm",
+        "valueType": "number",
+        "formulaText": "9.53 - 2 * 0.9",
+        "description": "由外径减去两倍壁厚得到",
+        "sortOrder": 130
+      },
+      {
+        "itemId": null,
+        "paramGroup": "design_variable_baseline",
+        "groupName": "管道设计变量基准",
+        "paramCode": "PIPE_L1",
+        "paramName": "L1 第一段直管长度",
+        "paramValue": "280",
+        "paramUnit": "mm",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "优化前管道设计变量基准值",
+        "sortOrder": 140
+      },
+      {
+        "itemId": null,
+        "paramGroup": "design_variable_baseline",
+        "groupName": "管道设计变量基准",
+        "paramCode": "PIPE_L2",
+        "paramName": "L2 第二段直管长度",
+        "paramValue": "150",
+        "paramUnit": "mm",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "优化前管道设计变量基准值",
+        "sortOrder": 150
+      },
+      {
+        "itemId": null,
+        "paramGroup": "design_variable_baseline",
+        "groupName": "管道设计变量基准",
+        "paramCode": "PIPE_THETA_1",
+        "paramName": "θ1 第一个弯角弯曲角度",
+        "paramValue": "110",
+        "paramUnit": "deg",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "优化前管道设计变量基准值",
+        "sortOrder": 160
+      },
+      {
+        "itemId": null,
+        "paramGroup": "design_variable_baseline",
+        "groupName": "管道设计变量基准",
+        "paramCode": "PIPE_THETA_2",
+        "paramName": "θ2 第二个弯角弯曲角度",
+        "paramValue": "120",
+        "paramUnit": "deg",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "优化前管道设计变量基准值",
+        "sortOrder": 170
+      },
+      {
+        "itemId": null,
+        "paramGroup": "design_variable_baseline",
+        "groupName": "管道设计变量基准",
+        "paramCode": "PIPE_BEND_RADIUS",
+        "paramName": "R 两处弯管圆角半径",
+        "paramValue": "20",
+        "paramUnit": "mm",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "优化前管道设计变量基准值",
+        "sortOrder": 180
+      },
+      {
+        "itemId": null,
+        "paramGroup": "pressure_load",
+        "groupName": "入口压强载荷",
+        "paramCode": "INLET_PRESSURE_EXPRESSION",
+        "paramName": "入口压强表达式",
+        "paramValue": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+        "paramUnit": "Pa",
+        "valueType": "formula",
+        "formulaText": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+        "description": "0 到 0.001 秒线性升压，之后保持峰值压强",
+        "sortOrder": 210
+      },
+      {
+        "itemId": null,
+        "paramGroup": "pressure_load",
+        "groupName": "入口压强载荷",
+        "paramCode": "INLET_PRESSURE_INITIAL",
+        "paramName": "初始压强",
+        "paramValue": "101325",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "入口初始压强",
+        "sortOrder": 220
+      },
+      {
+        "itemId": null,
+        "paramGroup": "pressure_load",
+        "groupName": "入口压强载荷",
+        "paramCode": "INLET_PRESSURE_PEAK",
+        "paramName": "峰值压强",
+        "paramValue": "30000000",
+        "paramUnit": "Pa",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "入口峰值压强",
+        "sortOrder": 230
+      },
+      {
+        "itemId": null,
+        "paramGroup": "pressure_load",
+        "groupName": "入口压强载荷",
+        "paramCode": "INLET_PRESSURE_RISE_TIME",
+        "paramName": "上升时间",
+        "paramValue": "0.001",
+        "paramUnit": "s",
+        "valueType": "number",
+        "formulaText": "",
+        "description": "压强从初始值升至峰值所需时间",
+        "sortOrder": 240
+      }
+    ],
+    "groups": [
+      {
+        "groupCode": "material",
+        "groupName": "材料属性",
+        "items": [
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "MATERIAL_NAME",
+            "paramName": "材料",
+            "paramValue": "不锈钢",
+            "paramUnit": "",
+            "valueType": "text",
+            "formulaText": "",
+            "description": "管段材料名称",
+            "sortOrder": 10
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "MATERIAL_DENSITY",
+            "paramName": "密度",
+            "paramValue": "7750",
+            "paramUnit": "kg*m^-3",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "材料密度",
+            "sortOrder": 20
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "THERMAL_EXPANSION_COEFFICIENT",
+            "paramName": "热膨胀系数",
+            "paramValue": "1.7E-05",
+            "paramUnit": "C^-1",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "热膨胀系数",
+            "sortOrder": 30
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "YOUNG_MODULUS",
+            "paramName": "杨氏模量",
+            "paramValue": "1.93E+11",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "弹性模量",
+            "sortOrder": 40
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "POISSON_RATIO",
+            "paramName": "泊松比",
+            "paramValue": "0.31",
+            "paramUnit": "",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "泊松比",
+            "sortOrder": 50
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "BULK_MODULUS",
+            "paramName": "体积模量",
+            "paramValue": "1.693E+11",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "体积模量",
+            "sortOrder": 60
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "SHEAR_MODULUS",
+            "paramName": "剪切模量",
+            "paramValue": "7.3664E+10",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "剪切模量",
+            "sortOrder": 70
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "TENSILE_YIELD_STRENGTH",
+            "paramName": "拉伸屈服强度",
+            "paramValue": "2.07E+08",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "拉伸屈服强度，可作为许用应力来源",
+            "sortOrder": 80
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "COMPRESSIVE_YIELD_STRENGTH",
+            "paramName": "压缩屈服强度",
+            "paramValue": "2.07E+08",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "压缩屈服强度",
+            "sortOrder": 90
+          },
+          {
+            "itemId": null,
+            "paramGroup": "material",
+            "groupName": "材料属性",
+            "paramCode": "TENSILE_ULTIMATE_STRENGTH",
+            "paramName": "拉伸极限强度",
+            "paramValue": "5.86E+08",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "拉伸极限强度",
+            "sortOrder": 100
+          }
+        ]
+      },
+      {
+        "groupCode": "geometry",
+        "groupName": "管段几何参数",
+        "items": [
+          {
+            "itemId": null,
+            "paramGroup": "geometry",
+            "groupName": "管段几何参数",
+            "paramCode": "PIPE_OUTER_DIAMETER",
+            "paramName": "管道外径",
+            "paramValue": "9.53",
+            "paramUnit": "mm",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "当前设计管道外径",
+            "sortOrder": 110
+          },
+          {
+            "itemId": null,
+            "paramGroup": "geometry",
+            "groupName": "管段几何参数",
+            "paramCode": "PIPE_WALL_THICKNESS",
+            "paramName": "管道壁厚",
+            "paramValue": "0.9",
+            "paramUnit": "mm",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "当前设计管道壁厚",
+            "sortOrder": 120
+          },
+          {
+            "itemId": null,
+            "paramGroup": "geometry",
+            "groupName": "管段几何参数",
+            "paramCode": "PIPE_INNER_DIAMETER",
+            "paramName": "管道内径",
+            "paramValue": "7.73",
+            "paramUnit": "mm",
+            "valueType": "number",
+            "formulaText": "9.53 - 2 * 0.9",
+            "description": "由外径减去两倍壁厚得到",
+            "sortOrder": 130
+          }
+        ]
+      },
+      {
+        "groupCode": "design_variable_baseline",
+        "groupName": "管道设计变量基准",
+        "items": [
+          {
+            "itemId": null,
+            "paramGroup": "design_variable_baseline",
+            "groupName": "管道设计变量基准",
+            "paramCode": "PIPE_L1",
+            "paramName": "L1 第一段直管长度",
+            "paramValue": "280",
+            "paramUnit": "mm",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "优化前管道设计变量基准值",
+            "sortOrder": 140
+          },
+          {
+            "itemId": null,
+            "paramGroup": "design_variable_baseline",
+            "groupName": "管道设计变量基准",
+            "paramCode": "PIPE_L2",
+            "paramName": "L2 第二段直管长度",
+            "paramValue": "150",
+            "paramUnit": "mm",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "优化前管道设计变量基准值",
+            "sortOrder": 150
+          },
+          {
+            "itemId": null,
+            "paramGroup": "design_variable_baseline",
+            "groupName": "管道设计变量基准",
+            "paramCode": "PIPE_THETA_1",
+            "paramName": "θ1 第一个弯角弯曲角度",
+            "paramValue": "110",
+            "paramUnit": "deg",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "优化前管道设计变量基准值",
+            "sortOrder": 160
+          },
+          {
+            "itemId": null,
+            "paramGroup": "design_variable_baseline",
+            "groupName": "管道设计变量基准",
+            "paramCode": "PIPE_THETA_2",
+            "paramName": "θ2 第二个弯角弯曲角度",
+            "paramValue": "120",
+            "paramUnit": "deg",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "优化前管道设计变量基准值",
+            "sortOrder": 170
+          },
+          {
+            "itemId": null,
+            "paramGroup": "design_variable_baseline",
+            "groupName": "管道设计变量基准",
+            "paramCode": "PIPE_BEND_RADIUS",
+            "paramName": "R 两处弯管圆角半径",
+            "paramValue": "20",
+            "paramUnit": "mm",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "优化前管道设计变量基准值",
+            "sortOrder": 180
+          }
+        ]
+      },
+      {
+        "groupCode": "pressure_load",
+        "groupName": "入口压强载荷",
+        "items": [
+          {
+            "itemId": null,
+            "paramGroup": "pressure_load",
+            "groupName": "入口压强载荷",
+            "paramCode": "INLET_PRESSURE_EXPRESSION",
+            "paramName": "入口压强表达式",
+            "paramValue": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+            "paramUnit": "Pa",
+            "valueType": "formula",
+            "formulaText": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+            "description": "0 到 0.001 秒线性升压，之后保持峰值压强",
+            "sortOrder": 210
+          },
+          {
+            "itemId": null,
+            "paramGroup": "pressure_load",
+            "groupName": "入口压强载荷",
+            "paramCode": "INLET_PRESSURE_INITIAL",
+            "paramName": "初始压强",
+            "paramValue": "101325",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "入口初始压强",
+            "sortOrder": 220
+          },
+          {
+            "itemId": null,
+            "paramGroup": "pressure_load",
+            "groupName": "入口压强载荷",
+            "paramCode": "INLET_PRESSURE_PEAK",
+            "paramName": "峰值压强",
+            "paramValue": "30000000",
+            "paramUnit": "Pa",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "入口峰值压强",
+            "sortOrder": 230
+          },
+          {
+            "itemId": null,
+            "paramGroup": "pressure_load",
+            "groupName": "入口压强载荷",
+            "paramCode": "INLET_PRESSURE_RISE_TIME",
+            "paramName": "上升时间",
+            "paramValue": "0.001",
+            "paramUnit": "s",
+            "valueType": "number",
+            "formulaText": "",
+            "description": "压强从初始值升至峰值所需时间",
+            "sortOrder": 240
+          }
+        ]
+      }
+    ],
+    "values": {
+      "MATERIAL_NAME": "不锈钢",
+      "MATERIAL_DENSITY": "7750",
+      "THERMAL_EXPANSION_COEFFICIENT": "1.7E-05",
+      "YOUNG_MODULUS": "1.93E+11",
+      "POISSON_RATIO": "0.31",
+      "BULK_MODULUS": "1.693E+11",
+      "SHEAR_MODULUS": "7.3664E+10",
+      "TENSILE_YIELD_STRENGTH": "2.07E+08",
+      "COMPRESSIVE_YIELD_STRENGTH": "2.07E+08",
+      "TENSILE_ULTIMATE_STRENGTH": "5.86E+08",
+      "PIPE_OUTER_DIAMETER": "9.53",
+      "PIPE_WALL_THICKNESS": "0.9",
+      "PIPE_INNER_DIAMETER": "7.73",
+      "PIPE_L1": "280",
+      "PIPE_L2": "150",
+      "PIPE_THETA_1": "110",
+      "PIPE_THETA_2": "120",
+      "PIPE_BEND_RADIUS": "20",
+      "INLET_PRESSURE_EXPRESSION": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+      "INLET_PRESSURE_INITIAL": "101325",
+      "INLET_PRESSURE_PEAK": "30000000",
+      "INLET_PRESSURE_RISE_TIME": "0.001"
+    }
+  },
+  "nodes": [
+    {
+      "nodeKey": "structure_select",
+      "nodeName": "结构工程师目标约束选择",
+      "assigneeVariable": "structureUserId",
+      "sortOrder": 1
+    },
+    {
+      "nodeKey": "layout_select",
+      "nodeName": "布局工程师目标约束选择",
+      "assigneeVariable": "layoutUserId",
+      "sortOrder": 2
+    },
+    {
+      "nodeKey": "aero_select",
+      "nodeName": "气动工程师目标约束选择",
+      "assigneeVariable": "aeroUserId",
+      "sortOrder": 3
+    },
+    {
+      "nodeKey": "hydraulic_select",
+      "nodeName": "液压工程师目标约束选择",
+      "assigneeVariable": "hydraulicUserId",
+      "sortOrder": 4
+    },
+    {
+      "nodeKey": "manufacturing_select",
+      "nodeName": "制造工程师目标约束选择",
+      "assigneeVariable": "manufacturingUserId",
+      "sortOrder": 5
+    },
+    {
+      "nodeKey": "conflict_check",
+      "nodeName": "目标约束冲突校验",
+      "assigneeVariable": "ownerUserId",
+      "sortOrder": 6
+    },
+    {
+      "nodeKey": "model_decompose_solve",
+      "nodeName": "模型分解求解",
+      "assigneeVariable": "ownerUserId",
+      "sortOrder": 7
+    },
+    {
+      "nodeKey": "simulation_confirm",
+      "nodeName": "仿真验证确认",
+      "assigneeVariable": "manufacturingUserId",
+      "sortOrder": 8
+    },
+    {
+      "nodeKey": "leader_approve",
+      "nodeName": "领导审批",
+      "assigneeVariable": "leaderUserId",
+      "sortOrder": 9
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_start_structure",
+      "source": "start_event",
+      "target": "structure_select",
+      "condition": ""
+    },
+    {
+      "id": "flow_structure_layout",
+      "source": "structure_select",
+      "target": "layout_select",
+      "condition": ""
+    },
+    {
+      "id": "flow_layout_aero",
+      "source": "layout_select",
+      "target": "aero_select",
+      "condition": ""
+    },
+    {
+      "id": "flow_aero_hydraulic",
+      "source": "aero_select",
+      "target": "hydraulic_select",
+      "condition": ""
+    },
+    {
+      "id": "flow_hydraulic_manufacturing",
+      "source": "hydraulic_select",
+      "target": "manufacturing_select",
+      "condition": ""
+    },
+    {
+      "id": "flow_manufacturing_conflict",
+      "source": "manufacturing_select",
+      "target": "conflict_check",
+      "condition": ""
+    },
+    {
+      "id": "flow_conflict_gateway",
+      "source": "conflict_check",
+      "target": "gateway_conflict",
+      "condition": ""
+    },
+    {
+      "id": "flow_conflict_pass",
+      "source": "gateway_conflict",
+      "target": "model_decompose_solve",
+      "condition": "${conflictPassed == true}"
+    },
+    {
+      "id": "flow_conflict_fail",
+      "source": "gateway_conflict",
+      "target": "structure_select",
+      "condition": "${conflictPassed != true}"
+    },
+    {
+      "id": "flow_model_gateway",
+      "source": "model_decompose_solve",
+      "target": "gateway_solve",
+      "condition": ""
+    },
+    {
+      "id": "flow_solve_to_objective",
+      "source": "gateway_solve",
+      "target": "structure_select",
+      "condition": "${returnToObjectiveSelection == true}"
+    },
+    {
+      "id": "flow_solve_to_simulation",
+      "source": "gateway_solve",
+      "target": "simulation_confirm",
+      "condition": "${returnToObjectiveSelection != true}"
+    },
+    {
+      "id": "flow_simulation_gateway",
+      "source": "simulation_confirm",
+      "target": "gateway_simulation",
+      "condition": ""
+    },
+    {
+      "id": "flow_simulation_pass",
+      "source": "gateway_simulation",
+      "target": "leader_approve",
+      "condition": "${simulationPassed == true}"
+    },
+    {
+      "id": "flow_simulation_fail",
+      "source": "gateway_simulation",
+      "target": "model_decompose_solve",
+      "condition": "${simulationPassed != true}"
+    },
+    {
+      "id": "flow_leader_gateway",
+      "source": "leader_approve",
+      "target": "gateway_approval",
+      "condition": ""
+    },
+    {
+      "id": "flow_approval_pass",
+      "source": "gateway_approval",
+      "target": "end_event",
+      "condition": "${approvalPassed == true}"
+    },
+    {
+      "id": "flow_approval_reject",
+      "source": "gateway_approval",
+      "target": "model_decompose_solve",
+      "condition": "${approvalPassed != true}"
+    }
+  ],
+  "roles": [
+    {
+      "roleKey": "design_task_owner",
+      "roleName": "任务负责人",
+      "sortOrder": 10,
+      "remark": "发起协同优化任务，执行冲突校验、任务分解、模型求解和仿真验证"
+    },
+    {
+      "roleKey": "structure_engineer",
+      "roleName": "结构工程师",
+      "sortOrder": 20,
+      "remark": "选择结构学科目标与约束"
+    },
+    {
+      "roleKey": "layout_engineer",
+      "roleName": "布局工程师",
+      "sortOrder": 30,
+      "remark": "选择布局学科目标与约束"
+    },
+    {
+      "roleKey": "aero_engineer",
+      "roleName": "气动工程师",
+      "sortOrder": 40,
+      "remark": "选择气动学科目标与约束"
+    },
+    {
+      "roleKey": "hydraulic_engineer",
+      "roleName": "液压工程师",
+      "sortOrder": 50,
+      "remark": "选择液压学科目标与约束"
+    },
+    {
+      "roleKey": "manufacturing_engineer",
+      "roleName": "制造工程师",
+      "sortOrder": 60,
+      "remark": "选择制造相关约束并参与仿真验证确认"
+    },
+    {
+      "roleKey": "approval_leader",
+      "roleName": "审批领导",
+      "sortOrder": 70,
+      "remark": "查看任务结果并完成最终审批"
+    }
+  ],
+  "simulations": [
+    {
+      "taskId": 31,
+      "result": {
+        "maxEquivalentStressValue": 175320418.8996904,
+        "status": "SUCCESS",
+        "meshSizeMm": 3.0,
+        "pressureFaceMode": "inner_wall",
+        "deformationStatus": "None",
+        "errorMessage": "",
+        "warnings": [],
+        "engineeringEstimates": {
+          "deformationToLengthRatio": 0.00040160653156030455,
+          "nominalVonMisesStressPa": 111572939.52089526,
+          "feToNominalStressRatio": 1.5713525130065842,
+          "ultimateUtilization": 0.2991816022179017,
+          "nominalAxialStressPa": 64416666.66666672,
+          "centerlineLengthM": 0.6804352191758651,
+          "nominalHoopStressPa": 128833333.33333343,
+          "tensileUltimateStrengthPa": 586000000.0,
+          "yieldUtilization": 0.8469585454091323,
+          "tensileYieldStrengthPa": 207000000.0
+        },
+        "minEquivalentStressValue": 37172590.858727,
+        "solveErrors": [],
+        "pressureFaceCount": 10,
+        "pipeInnerDiameterMm": 7.73,
+        "youngModulusPa": 193000000000.0,
+        "materialName": "不锈钢",
+        "tensileYieldStrengthPa": 207000000.0,
+        "engineeringWarnings": [],
+        "tensileUltimateStrengthPa": 586000000.0,
+        "peakPressureMpa": 30.0,
+        "maxTotalDeformationValue": 0.0002732672283246948,
+        "fixedFaceCount": 2,
+        "riseTimeS": 0.001,
+        "stressStatus": "None",
+        "staticMode": true,
+        "pipeOuterDiameterMm": 9.53,
+        "engineeringStatus": "PASS",
+        "pipeWallThicknessMm": 0.8999999999999995,
+        "initialPressureMpa": 0.101325,
+        "pressureExpression": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+        "solutionStatus": "Done",
+        "poissonRatio": 0.31,
+        "metrics": [
+          {
+            "numericValue": 175320418.8996904,
+            "name": "最大等效应力",
+            "value": 175320418.8996904,
+            "unit": "Pa",
+            "source": "Mechanical",
+            "rawValue": "175320418.89969039 [Pa]"
+          },
+          {
+            "numericValue": 37172590.858727,
+            "name": "最小等效应力",
+            "value": 37172590.858727,
+            "unit": "Pa",
+            "source": "Mechanical",
+            "rawValue": "37172590.858727 [Pa]"
+          },
+          {
+            "numericValue": 0.0002732672283246948,
+            "name": "最大总变形",
+            "value": 0.0002732672283246948,
+            "unit": "m",
+            "source": "Mechanical",
+            "rawValue": "0.00027326722832469481 [m]"
+          },
+          {
+            "numericValue": 128833333.33333343,
+            "name": "薄壁管名义环向应力估算",
+            "value": 128833333.33333343,
+            "unit": "Pa",
+            "source": "Engineering check",
+            "rawValue": "128833333.333 [Pa]"
+          },
+          {
+            "numericValue": 64416666.66666672,
+            "name": "薄壁管名义轴向应力估算",
+            "value": 64416666.66666672,
+            "unit": "Pa",
+            "source": "Engineering check",
+            "rawValue": "64416666.6667 [Pa]"
+          },
+          {
+            "numericValue": 111572939.52089526,
+            "name": "薄壁管名义 Von-Mises 应力估算",
+            "value": 111572939.52089526,
+            "unit": "Pa",
+            "source": "Engineering check",
+            "rawValue": "111572939.521 [Pa]"
+          },
+          {
+            "numericValue": 1.5713525130065842,
+            "name": "FE 最大应力 / 名义应力",
+            "value": 1.5713525130065842,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "1.57135251301"
+          },
+          {
+            "numericValue": 0.8469585454091323,
+            "name": "屈服强度利用率",
+            "value": 0.8469585454091323,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "0.846958545409"
+          },
+          {
+            "numericValue": 0.2991816022179017,
+            "name": "极限强度利用率",
+            "value": 0.2991816022179017,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "0.299181602218"
+          },
+          {
+            "numericValue": 0.00040160653156030455,
+            "name": "最大变形 / 管中心线长度",
+            "value": 0.00040160653156030455,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "0.00040160653156"
+          }
+        ]
+      },
+      "imageUrl": "/research/ansys-task-31.png",
+      "resultUrl": "/research/ansys-task-31.json",
+      "source": "ansys_worker/output/task_31/demo_simulation_model/mechanical_result.json",
+      "note": "独立历史仿真任务。记录与图像保持原始数值及状态。"
+    },
+    {
+      "taskId": 38,
+      "result": {
+        "maxEquivalentStressValue": 233531604.36083898,
+        "status": "SUCCESS",
+        "meshSizeMm": 3.0,
+        "pressureFaceMode": "inner_wall",
+        "deformationStatus": "None",
+        "errorMessage": "",
+        "warnings": [
+          "最大等效应力超过材料屈服强度，线弹性结果只能作为失效判据，不能作为安全工作状态。"
+        ],
+        "engineeringEstimates": {
+          "deformationToLengthRatio": 0.0004280644093337592,
+          "nominalVonMisesStressPa": 111572939.52089526,
+          "feToNominalStressRatio": 2.09308462574927,
+          "ultimateUtilization": 0.3985180961789061,
+          "nominalAxialStressPa": 64416666.66666672,
+          "centerlineLengthM": 0.6784923920708192,
+          "nominalHoopStressPa": 128833333.33333343,
+          "tensileUltimateStrengthPa": 586000000.0,
+          "yieldUtilization": 1.1281720017431836,
+          "tensileYieldStrengthPa": 207000000.0
+        },
+        "minEquivalentStressValue": 48832784.70040511,
+        "solveErrors": [],
+        "pressureFaceCount": 13,
+        "pipeInnerDiameterMm": 7.73,
+        "youngModulusPa": 193000000000.0,
+        "materialName": "不锈钢",
+        "tensileYieldStrengthPa": 207000000.0,
+        "engineeringWarnings": [
+          "最大等效应力超过材料屈服强度，线弹性结果只能作为失效判据，不能作为安全工作状态。"
+        ],
+        "tensileUltimateStrengthPa": 586000000.0,
+        "peakPressureMpa": 30.0,
+        "maxTotalDeformationValue": 0.0002904384450492446,
+        "fixedFaceCount": 2,
+        "riseTimeS": 0.001,
+        "stressStatus": "None",
+        "staticMode": true,
+        "pipeOuterDiameterMm": 9.53,
+        "engineeringStatus": "REVIEW_REQUIRED",
+        "pipeWallThicknessMm": 0.8999999999999995,
+        "initialPressureMpa": 0.101325,
+        "pressureExpression": "IF(t <= 0.001, 101325 + (30000000 - 101325) * t / 0.001, 30000000)",
+        "solutionStatus": "Done",
+        "poissonRatio": 0.31,
+        "metrics": [
+          {
+            "numericValue": 233531604.36083898,
+            "name": "最大等效应力",
+            "value": 233531604.36083898,
+            "unit": "Pa",
+            "source": "Mechanical",
+            "rawValue": "233531604.36083898 [Pa]"
+          },
+          {
+            "numericValue": 48832784.70040511,
+            "name": "最小等效应力",
+            "value": 48832784.70040511,
+            "unit": "Pa",
+            "source": "Mechanical",
+            "rawValue": "48832784.700405113 [Pa]"
+          },
+          {
+            "numericValue": 0.0002904384450492446,
+            "name": "最大总变形",
+            "value": 0.0002904384450492446,
+            "unit": "m",
+            "source": "Mechanical",
+            "rawValue": "0.0002904384450492446 [m]"
+          },
+          {
+            "numericValue": 128833333.33333343,
+            "name": "薄壁管名义环向应力估算",
+            "value": 128833333.33333343,
+            "unit": "Pa",
+            "source": "Engineering check",
+            "rawValue": "128833333.333 [Pa]"
+          },
+          {
+            "numericValue": 64416666.66666672,
+            "name": "薄壁管名义轴向应力估算",
+            "value": 64416666.66666672,
+            "unit": "Pa",
+            "source": "Engineering check",
+            "rawValue": "64416666.6667 [Pa]"
+          },
+          {
+            "numericValue": 111572939.52089526,
+            "name": "薄壁管名义 Von-Mises 应力估算",
+            "value": 111572939.52089526,
+            "unit": "Pa",
+            "source": "Engineering check",
+            "rawValue": "111572939.521 [Pa]"
+          },
+          {
+            "numericValue": 2.09308462574927,
+            "name": "FE 最大应力 / 名义应力",
+            "value": 2.09308462574927,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "2.09308462575"
+          },
+          {
+            "numericValue": 1.1281720017431836,
+            "name": "屈服强度利用率",
+            "value": 1.1281720017431836,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "1.12817200174"
+          },
+          {
+            "numericValue": 0.3985180961789061,
+            "name": "极限强度利用率",
+            "value": 0.3985180961789061,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "0.398518096179"
+          },
+          {
+            "numericValue": 0.0004280644093337592,
+            "name": "最大变形 / 管中心线长度",
+            "value": 0.0004280644093337592,
+            "unit": "",
+            "source": "Engineering check",
+            "rawValue": "0.000428064409334"
+          }
+        ]
+      },
+      "imageUrl": "/research/ansys-task-38.png",
+      "resultUrl": "/research/ansys-task-38.json",
+      "source": "ansys_worker/output/task_38/demo_simulation_model/mechanical_result.json",
+      "note": "独立历史仿真任务。记录与图像保持原始数值及状态。"
+    }
+  ],
+  "cadHistory": {
+    "taskId": 38,
+    "status": "SUCCESS",
+    "statusLabel": "任务 38 · 历史模型",
+    "stlUrl": "/research/pipe-task-38.stl",
+    "previewUrl": "/research/pipe-task-38.png",
+    "stepUrl": "/research/pipe-task-38.step",
+    "sldprtUrl": "/research/pipe-task-38.SLDPRT",
+    "centerlineUrl": "/research/pipe-task-38-centerline.csv",
+    "params": {
+      "pipeDiameter": 9.53,
+      "pipeInnerDiameter": 7.73
+    },
+    "l3": 535.703,
+    "initialAngle": -23.516,
+    "source": "solidworks_worker/output/task_38",
+    "matchingAnsysTaskId": 38,
+    "matchingStepBytes": true,
+    "sourceStepSha256": "33831a889968df1732eee049caeb9037827132118329c5392a594eed134b0ee6",
+    "triangleCount": 43648,
+    "note": "STEP 模型与任务 38 的 ANSYS 输入几何一致。L3 和起始角来自 SolidWorks 日志。缺少完整的直管长度、圆角半径和弯曲角度记录，无法确认该模型对应当前输入参数。"
+  },
+  "cableHistory": {
+    "taskId": 40,
+    "result": {
+      "status": "SUCCESS",
+      "statusLabel": "求解完成",
+      "solverName": "LP_Bend_3D MILP/PuLP/CBC",
+      "solverStatus": "Optimal",
+      "algorithmKey": "lp_bend_3d",
+      "algorithmCode": "lp_bend_3d",
+      "algorithmSource": "project2_service",
+      "algorithmName": "LP_Bend_3D 三维管线路径规划算法",
+      "gridShape": [
+        12,
+        12,
+        8
+      ],
+      "gridUnitMm": 50,
+      "bendWeight": 2,
+      "pipeOuterDiameterMm": 9.53,
+      "pipeInnerDiameterMm": 7.73,
+      "bendRadiusMm": 50,
+      "objectives": [
+        {
+          "itemType": "objective",
+          "itemCode": "LAY_MAINTAINABILITY_MAX",
+          "itemName": "维护可达性最大",
+          "direction": "max",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "score",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_MAINTAINABILITY_MAX"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "LAY_CABLE_LENGTH_MIN",
+          "itemName": "线缆路径长度最小",
+          "direction": "min",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "m",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_CABLE_LENGTH_MIN"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "MFG_ASSEMBLY_EFFICIENCY_MAX",
+          "itemName": "装配效率最大",
+          "direction": "max",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "score",
+          "discipline": "manufacturing",
+          "sourceCodes": [
+            "MFG_ASSEMBLY_EFFICIENCY_MAX"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "AERO_ENVELOPE_IMPACT_MIN",
+          "itemName": "对舱门外形包络影响最小",
+          "direction": "min",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "score",
+          "discipline": "aero",
+          "sourceCodes": [
+            "AERO_ENVELOPE_IMPACT_MIN"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "LAY_INTERFERENCE_RISK_MIN",
+          "itemName": "线缆与液压管干涉风险最小",
+          "direction": "min",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "risk",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_INTERFERENCE_RISK_MIN"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "itemType": "constraint",
+          "itemCode": "STR_INTERFACE_FIXED",
+          "itemName": "铰链、锁机构、作动器接口位置不可更改",
+          "direction": "fixed",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "structure",
+          "sourceCodes": [
+            "STR_INTERFACE_FIXED"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+          "itemName": "线缆不得穿越结构禁布区域",
+          "direction": "avoid",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_FORBIDDEN_ZONE_AVOID"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+          "itemName": "线缆与结构/运动件最小间隙",
+          "direction": "&gt;=",
+          "weight": 5,
+          "limitValue": 40,
+          "numericValue": 40,
+          "unit": "mm",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_PIPE_CLEARANCE_LIMIT",
+            "LAY_CLEARANCE_LIMIT"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "MFG_CLAMP_INSTALLABLE",
+          "itemName": "管夹/线夹可安装",
+          "direction": "meet",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "manufacturing",
+          "sourceCodes": [
+            "MFG_CLAMP_INSTALLABLE"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+          "itemName": "线夹间距不超过上限",
+          "direction": "&lt;=",
+          "weight": 5,
+          "limitValue": "30",
+          "numericValue": 30,
+          "unit": "mm",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_CLAMP_SPACING_LIMIT"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+          "itemName": "线缆弯曲半径满足要求",
+          "direction": "&gt;=",
+          "weight": 5,
+          "limitValue": 50,
+          "numericValue": 50,
+          "unit": "mm",
+          "discipline": "layout",
+          "sourceCodes": [
+            "LAY_CABLE_BEND_RADIUS_LIMIT",
+            "MFG_BEND_RADIUS_LIMIT"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "AERO_OUTER_ENVELOPE",
+          "itemName": "管线与附件不得超出舱门外形包络",
+          "direction": "&lt;=",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "mm",
+          "discipline": "aero",
+          "sourceCodes": [
+            "AERO_OUTER_ENVELOPE"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "MFG_TOOL_ACCESS",
+          "itemName": "工具操作空间满足要求",
+          "direction": "meet",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "manufacturing",
+          "sourceCodes": [
+            "MFG_TOOL_ACCESS"
+          ]
+        }
+      ],
+      "objectiveWeights": {
+        "LAY_MAINTAINABILITY_MAX": 5,
+        "LAY_CABLE_LENGTH_MIN": 5,
+        "MFG_ASSEMBLY_EFFICIENCY_MAX": 5,
+        "AERO_ENVELOPE_IMPACT_MIN": 5,
+        "LAY_INTERFERENCE_RISK_MIN": 5
+      },
+      "constraintParams": {
+        "minClearanceMm": 40,
+        "minBendRadiusMm": 50,
+        "clampSpacingMaxMm": 30,
+        "serviceMarginMinMm": 30,
+        "avoidForbiddenZones": true,
+        "enforceBoundary": true,
+        "endpointsFixed": true
+      },
+      "constraintChecks": [
+        {
+          "itemCode": "STR_INTERFACE_FIXED",
+          "itemName": "铰链、锁机构、作动器接口位置不可更改",
+          "name": "铰链、锁机构、作动器接口位置不可更改",
+          "status": "RESERVED",
+          "statusLabel": "待复核",
+          "required": "",
+          "actual": "随求解参数保留",
+          "requirement": "",
+          "value": "随求解参数保留",
+          "description": "",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+          "itemName": "线缆不得穿越结构禁布区域",
+          "name": "线缆不得穿越结构禁布区域",
+          "status": "PASS",
+          "statusLabel": "通过",
+          "required": "avoid",
+          "actual": "no_intersection",
+          "requirement": "avoid",
+          "value": "no_intersection",
+          "description": "路径已避开障碍物网格。",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+          "itemName": "线缆与结构/运动件最小间隙",
+          "name": "线缆与结构/运动件最小间隙",
+          "status": "PASS",
+          "statusLabel": "通过",
+          "required": 40,
+          "actual": 50,
+          "requirement": 40,
+          "value": 50,
+          "description": "",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "MFG_CLAMP_INSTALLABLE",
+          "itemName": "管夹/线夹可安装",
+          "name": "管夹/线夹可安装",
+          "status": "RESERVED",
+          "statusLabel": "待复核",
+          "required": "",
+          "actual": "随求解参数保留",
+          "requirement": "",
+          "value": "随求解参数保留",
+          "description": "",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+          "itemName": "线夹间距不超过上限",
+          "name": "线夹间距不超过上限",
+          "status": "WARN",
+          "statusLabel": "警告",
+          "required": 30,
+          "actual": 550,
+          "requirement": 30,
+          "value": 550,
+          "description": "",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+          "itemName": "线缆弯曲半径满足要求",
+          "name": "线缆弯曲半径满足要求",
+          "status": "PASS",
+          "statusLabel": "通过",
+          "required": 50,
+          "actual": 50,
+          "requirement": 50,
+          "value": 50,
+          "description": "",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "AERO_OUTER_ENVELOPE",
+          "itemName": "管线与附件不得超出舱门外形包络",
+          "name": "管线与附件不得超出舱门外形包络",
+          "status": "RESERVED",
+          "statusLabel": "待复核",
+          "required": "",
+          "actual": "随求解参数保留",
+          "requirement": "",
+          "value": "随求解参数保留",
+          "description": "",
+          "unit": "mm"
+        },
+        {
+          "itemCode": "MFG_TOOL_ACCESS",
+          "itemName": "工具操作空间满足要求",
+          "name": "工具操作空间满足要求",
+          "status": "RESERVED",
+          "statusLabel": "待复核",
+          "required": "",
+          "actual": "随求解参数保留",
+          "requirement": "",
+          "value": "随求解参数保留",
+          "description": "",
+          "unit": "mm"
+        }
+      ],
+      "droppedObjectiveConstraintCodes": [],
+      "pipes": [
+        {
+          "name": "管路 1",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            11,
+            11,
+            7
+          ],
+          "color": "#e14b4b"
+        },
+        {
+          "name": "管路 2",
+          "start": [
+            0,
+            1,
+            1
+          ],
+          "end": [
+            10,
+            2,
+            6
+          ],
+          "color": "#2f80ed"
+        },
+        {
+          "name": "管路 3",
+          "start": [
+            2,
+            0,
+            7
+          ],
+          "end": [
+            9,
+            10,
+            0
+          ],
+          "color": "#24a148"
+        }
+      ],
+      "obstacles": [
+        {
+          "name": "障碍物 1",
+          "min": [
+            3,
+            3,
+            1
+          ],
+          "max": [
+            5,
+            5,
+            4
+          ]
+        },
+        {
+          "name": "障碍物 2",
+          "min": [
+            7,
+            2,
+            0
+          ],
+          "max": [
+            8,
+            8,
+            2
+          ]
+        },
+        {
+          "name": "障碍物 3",
+          "min": [
+            1,
+            8,
+            2
+          ],
+          "max": [
+            4,
+            10,
+            6
+          ]
+        }
+      ],
+      "boundaryWalls": [
+        "floor",
+        "left",
+        "back"
+      ],
+      "paths": [
+        {
+          "pipeIndex": 0,
+          "name": "管路 1",
+          "color": "#e14b4b",
+          "start": [
+            0,
+            0,
+            0
+          ],
+          "end": [
+            11,
+            11,
+            7
+          ],
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              0,
+              0,
+              5
+            ],
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              7
+            ],
+            [
+              0,
+              1,
+              7
+            ],
+            [
+              0,
+              2,
+              7
+            ],
+            [
+              0,
+              3,
+              7
+            ],
+            [
+              0,
+              4,
+              7
+            ],
+            [
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              6,
+              7
+            ],
+            [
+              0,
+              7,
+              7
+            ],
+            [
+              0,
+              8,
+              7
+            ],
+            [
+              0,
+              9,
+              7
+            ],
+            [
+              0,
+              10,
+              7
+            ],
+            [
+              0,
+              11,
+              7
+            ],
+            [
+              1,
+              11,
+              7
+            ],
+            [
+              2,
+              11,
+              7
+            ],
+            [
+              3,
+              11,
+              7
+            ],
+            [
+              4,
+              11,
+              7
+            ],
+            [
+              5,
+              11,
+              7
+            ],
+            [
+              6,
+              11,
+              7
+            ],
+            [
+              7,
+              11,
+              7
+            ],
+            [
+              8,
+              11,
+              7
+            ],
+            [
+              9,
+              11,
+              7
+            ],
+            [
+              10,
+              11,
+              7
+            ],
+            [
+              11,
+              11,
+              7
+            ]
+          ],
+          "pointCount": 30,
+          "lengthCells": 29,
+          "lengthMm": 1450,
+          "bendCount": 2
+        },
+        {
+          "pipeIndex": 1,
+          "name": "管路 2",
+          "color": "#2f80ed",
+          "start": [
+            0,
+            1,
+            1
+          ],
+          "end": [
+            10,
+            2,
+            6
+          ],
+          "points": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              2,
+              5
+            ],
+            [
+              0,
+              2,
+              6
+            ],
+            [
+              1,
+              2,
+              6
+            ],
+            [
+              2,
+              2,
+              6
+            ],
+            [
+              3,
+              2,
+              6
+            ],
+            [
+              4,
+              2,
+              6
+            ],
+            [
+              5,
+              2,
+              6
+            ],
+            [
+              6,
+              2,
+              6
+            ],
+            [
+              7,
+              2,
+              6
+            ],
+            [
+              8,
+              2,
+              6
+            ],
+            [
+              9,
+              2,
+              6
+            ],
+            [
+              10,
+              2,
+              6
+            ]
+          ],
+          "pointCount": 17,
+          "lengthCells": 16,
+          "lengthMm": 800,
+          "bendCount": 2
+        },
+        {
+          "pipeIndex": 2,
+          "name": "管路 3",
+          "color": "#24a148",
+          "start": [
+            2,
+            0,
+            7
+          ],
+          "end": [
+            9,
+            10,
+            0
+          ],
+          "points": [
+            [
+              2,
+              0,
+              7
+            ],
+            [
+              2,
+              0,
+              6
+            ],
+            [
+              2,
+              0,
+              5
+            ],
+            [
+              2,
+              0,
+              4
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              0
+            ],
+            [
+              9,
+              1,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ],
+            [
+              9,
+              4,
+              0
+            ],
+            [
+              9,
+              5,
+              0
+            ],
+            [
+              9,
+              6,
+              0
+            ],
+            [
+              9,
+              7,
+              0
+            ],
+            [
+              9,
+              8,
+              0
+            ],
+            [
+              9,
+              9,
+              0
+            ],
+            [
+              9,
+              10,
+              0
+            ]
+          ],
+          "pointCount": 25,
+          "lengthCells": 24,
+          "lengthMm": 1200,
+          "bendCount": 2
+        }
+      ],
+      "totals": {
+        "pipeCount": 3,
+        "lengthMm": 3450,
+        "lengthM": 3.45,
+        "bendCount": 6
+      },
+      "elapsedSeconds": 16.549,
+      "warnings": [],
+      "errorMessage": ""
+    },
+    "metadata": {
+      "unit": "mm",
+      "algorithmKey": "lp_bend_3d",
+      "algorithmName": "LP_Bend_3D 三维管线路径规划算法",
+      "algorithmSource": "project2_service",
+      "objectives": [
+        {
+          "itemType": "objective",
+          "itemCode": "LAY_MAINTAINABILITY_MAX",
+          "itemName": "维护可达性最大",
+          "direction": "max",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "score",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "objective_metric",
+          "ruleExpression": "max(maintainabilityScore)",
+          "operatorCode": "maximize",
+          "targetField": "maintainabilityScore",
+          "referenceField": "",
+          "sourceCodes": [
+            "LAY_MAINTAINABILITY_MAX"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "LAY_CABLE_LENGTH_MIN",
+          "itemName": "线缆路径长度最小",
+          "direction": "min",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "m",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "objective_metric",
+          "ruleExpression": "min(cablePathLength)",
+          "operatorCode": "minimize",
+          "targetField": "cablePathLength",
+          "referenceField": "",
+          "sourceCodes": [
+            "LAY_CABLE_LENGTH_MIN"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "MFG_ASSEMBLY_EFFICIENCY_MAX",
+          "itemName": "装配效率最大",
+          "direction": "max",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "score",
+          "discipline": "manufacturing",
+          "disciplineName": "制造",
+          "ruleType": "objective_metric",
+          "ruleExpression": "max(assemblyEfficiencyScore)",
+          "operatorCode": "maximize",
+          "targetField": "assemblyEfficiencyScore",
+          "referenceField": "",
+          "sourceCodes": [
+            "MFG_ASSEMBLY_EFFICIENCY_MAX"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "AERO_ENVELOPE_IMPACT_MIN",
+          "itemName": "对舱门外形包络影响最小",
+          "direction": "min",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "score",
+          "discipline": "aero",
+          "disciplineName": "气动",
+          "ruleType": "objective_metric",
+          "ruleExpression": "min(envelopeImpactScore)",
+          "operatorCode": "minimize",
+          "targetField": "envelopeImpactScore",
+          "referenceField": "",
+          "sourceCodes": [
+            "AERO_ENVELOPE_IMPACT_MIN"
+          ]
+        },
+        {
+          "itemType": "objective",
+          "itemCode": "LAY_INTERFERENCE_RISK_MIN",
+          "itemName": "线缆与液压管干涉风险最小",
+          "direction": "min",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "risk",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "objective_metric",
+          "ruleExpression": "min(interferenceRisk)",
+          "operatorCode": "minimize",
+          "targetField": "interferenceRisk",
+          "referenceField": "",
+          "sourceCodes": [
+            "LAY_INTERFERENCE_RISK_MIN"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "itemType": "constraint",
+          "itemCode": "STR_INTERFACE_FIXED",
+          "itemName": "铰链、锁机构、作动器接口位置不可更改",
+          "direction": "fixed",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "structure",
+          "disciplineName": "结构",
+          "ruleType": "boundary_lock",
+          "ruleExpression": "interfacePoints = baselineInterfacePoints",
+          "operatorCode": "equal",
+          "targetField": "interfacePoints",
+          "referenceField": "baselineInterfacePoints",
+          "sourceCodes": [
+            "STR_INTERFACE_FIXED"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_FORBIDDEN_ZONE_AVOID",
+          "itemName": "线缆不得穿越结构禁布区域",
+          "direction": "avoid",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "geometry_intersection",
+          "ruleExpression": "intersect(cableRouteGeometry, structureForbiddenZones) = false",
+          "operatorCode": "none_intersect",
+          "targetField": "cableRouteGeometry",
+          "referenceField": "structureForbiddenZones",
+          "sourceCodes": [
+            "LAY_FORBIDDEN_ZONE_AVOID"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_PIPE_CLEARANCE_LIMIT",
+          "itemName": "线缆与结构/运动件最小间隙",
+          "direction": "&gt;=",
+          "weight": 5,
+          "limitValue": 40,
+          "numericValue": 40.0,
+          "unit": "mm",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "",
+          "ruleExpression": "minCablePipeClearance &gt;= CABLE_PIPE_CLEARANCE",
+          "operatorCode": "",
+          "targetField": "",
+          "referenceField": "",
+          "sourceCodes": [
+            "LAY_PIPE_CLEARANCE_LIMIT",
+            "LAY_CLEARANCE_LIMIT"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "MFG_CLAMP_INSTALLABLE",
+          "itemName": "管夹/线夹可安装",
+          "direction": "meet",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "manufacturing",
+          "disciplineName": "制造",
+          "ruleType": "installability_check",
+          "ruleExpression": "clampInstallability = pass",
+          "operatorCode": "pass",
+          "targetField": "clampInstallability",
+          "referenceField": "",
+          "sourceCodes": [
+            "MFG_CLAMP_INSTALLABLE"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_CLAMP_SPACING_LIMIT",
+          "itemName": "线夹间距不超过上限",
+          "direction": "&lt;=",
+          "weight": 5,
+          "limitValue": "30",
+          "numericValue": 30.0,
+          "unit": "mm",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "clearance_check",
+          "ruleExpression": "actualServiceMargin &gt;= SERVICE_MARGIN",
+          "operatorCode": "greater_equal",
+          "targetField": "actualServiceMargin",
+          "referenceField": "SERVICE_MARGIN",
+          "sourceCodes": [
+            "LAY_CLAMP_SPACING_LIMIT"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "LAY_CABLE_BEND_RADIUS_LIMIT",
+          "itemName": "线缆弯曲半径满足要求",
+          "direction": "&gt;=",
+          "weight": 5,
+          "limitValue": 50,
+          "numericValue": 50.0,
+          "unit": "mm",
+          "discipline": "layout",
+          "disciplineName": "布局",
+          "ruleType": "radius_check",
+          "ruleExpression": "actualCableBendRadius &gt;= CABLE_BEND_RADIUS",
+          "operatorCode": "greater_equal",
+          "targetField": "actualCableBendRadius",
+          "referenceField": "CABLE_BEND_RADIUS",
+          "sourceCodes": [
+            "LAY_CABLE_BEND_RADIUS_LIMIT",
+            "MFG_BEND_RADIUS_LIMIT"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "AERO_OUTER_ENVELOPE",
+          "itemName": "管线与附件不得超出舱门外形包络",
+          "direction": "&lt;=",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "mm",
+          "discipline": "aero",
+          "disciplineName": "气动",
+          "ruleType": "envelope_check",
+          "ruleExpression": "routeEnvelope inside doorOuterEnvelope",
+          "operatorCode": "inside_or_equal",
+          "targetField": "routeEnvelope",
+          "referenceField": "doorOuterEnvelope",
+          "sourceCodes": [
+            "AERO_OUTER_ENVELOPE"
+          ]
+        },
+        {
+          "itemType": "constraint",
+          "itemCode": "MFG_TOOL_ACCESS",
+          "itemName": "工具操作空间满足要求",
+          "direction": "meet",
+          "weight": 5,
+          "limitValue": "",
+          "numericValue": null,
+          "unit": "",
+          "discipline": "manufacturing",
+          "disciplineName": "制造",
+          "ruleType": "accessibility_check",
+          "ruleExpression": "toolAccessStatus = pass",
+          "operatorCode": "pass",
+          "targetField": "toolAccessStatus",
+          "referenceField": "",
+          "sourceCodes": [
+            "MFG_TOOL_ACCESS"
+          ]
+        }
+      ],
+      "constraintParams": {
+        "minClearanceMm": 40.0,
+        "minBendRadiusMm": 50.0,
+        "clampSpacingMaxMm": 30.0,
+        "serviceMarginMinMm": 30.0,
+        "avoidForbiddenZones": true,
+        "enforceBoundary": true,
+        "endpointsFixed": true
+      },
+      "gridShape": [
+        12,
+        12,
+        8
+      ],
+      "gridUnitMm": 50.0,
+      "pipes": [
+        {
+          "name": "管路 1",
+          "color": "#e14b4b",
+          "outerDiameterMm": 9.53,
+          "innerDiameterMm": 7.73,
+          "bendRadiusMm": 50.0
+        },
+        {
+          "name": "管路 2",
+          "color": "#2f80ed",
+          "outerDiameterMm": 9.53,
+          "innerDiameterMm": 7.73,
+          "bendRadiusMm": 50.0
+        },
+        {
+          "name": "管路 3",
+          "color": "#24a148",
+          "outerDiameterMm": 9.53,
+          "innerDiameterMm": 7.73,
+          "bendRadiusMm": 50.0
+        }
+      ],
+      "obstacles": [
+        {
+          "name": "障碍物 1",
+          "color": "#7b8794",
+          "alpha": 1.0,
+          "solid": true
+        },
+        {
+          "name": "障碍物 2",
+          "color": "#7b8794",
+          "alpha": 1.0,
+          "solid": true
+        },
+        {
+          "name": "障碍物 3",
+          "color": "#7b8794",
+          "alpha": 1.0,
+          "solid": true
+        }
+      ],
+      "walls": [
+        {
+          "name": "floor",
+          "color": "#83b9e8",
+          "alpha": 0.16
+        },
+        {
+          "name": "left",
+          "color": "#83b9e8",
+          "alpha": 0.16
+        },
+        {
+          "name": "back",
+          "color": "#83b9e8",
+          "alpha": 0.16
+        }
+      ]
+    },
+    "pathsUrl": "/research/cable-task-40-paths.json",
+    "metadataUrl": "/research/cable-task-40-metadata.json",
+    "stlUrl": "/research/cable-task-40.stl",
+    "stepUrl": "/research/cable-task-40.step",
+    "previewUrl": "/research/cable-task-40.png",
+    "source": "solidworks_worker/output/task_40/cable_routing",
+    "note": "任务 40 的管线路径与场景模型对应布局方案 B，供独立查阅。"
+  },
+  "surrogateSnapshot": {
+    "generatedDuringPackaging": true,
+    "request": {
+      "taskId": null,
+      "modelName": "aero_pipe_kriging.pkl",
+      "fixedParams": {
+        "pipeDiameter": 9.53,
+        "totalHorizontal": 600.0,
+        "totalVertical": 300.0,
+        "centerlineStep": 5.0
+      },
+      "variables": {
+        "L1": {
+          "lower": 50.0,
+          "upper": 550.0,
+          "step": 1.0
+        },
+        "L2": {
+          "lower": 50.0,
+          "upper": 300.0,
+          "step": 1.0
+        },
+        "R": {
+          "lower": 20.0,
+          "upper": 80.0,
+          "step": 1.0
+        },
+        "theta1": {
+          "lower": 30.0,
+          "upper": 150.0,
+          "step": 1.0
+        },
+        "theta2": {
+          "lower": 30.0,
+          "upper": 150.0,
+          "step": 1.0
+        }
+      },
+      "algorithm": {
+        "type": "differential_evolution",
+        "maxIterations": 20,
+        "populationSize": 8,
+        "seed": 42
+      }
+    },
+    "response": {
+      "status": "SUCCESS",
+      "bestSolution": {
+        "L1": 58.0,
+        "L2": 65.0,
+        "theta1": 147.0,
+        "theta2": 148.0,
+        "R": 37.0,
+        "predictedStress": 196.373154
+      },
+      "candidates": [
+        {
+          "L1": 58.0,
+          "L2": 65.0,
+          "theta1": 147.0,
+          "theta2": 148.0,
+          "R": 37.0,
+          "predictedStress": 196.373154,
+          "rank": 1,
+          "feasible": true
+        },
+        {
+          "L1": 57.0,
+          "L2": 55.0,
+          "theta1": 145.0,
+          "theta2": 147.0,
+          "R": 37.0,
+          "predictedStress": 196.707751,
+          "rank": 2,
+          "feasible": true
+        },
+        {
+          "L1": 55.0,
+          "L2": 83.0,
+          "theta1": 149.0,
+          "theta2": 147.0,
+          "R": 38.0,
+          "predictedStress": 197.033509,
+          "rank": 3,
+          "feasible": true
+        },
+        {
+          "L1": 59.0,
+          "L2": 70.0,
+          "theta1": 147.0,
+          "theta2": 148.0,
+          "R": 38.0,
+          "predictedStress": 197.282651,
+          "rank": 4,
+          "feasible": true
+        },
+        {
+          "L1": 55.0,
+          "L2": 77.0,
+          "theta1": 147.0,
+          "theta2": 147.0,
+          "R": 38.0,
+          "predictedStress": 197.499715,
+          "rank": 5,
+          "feasible": true
+        },
+        {
+          "L1": 54.0,
+          "L2": 70.0,
+          "theta1": 146.0,
+          "theta2": 145.0,
+          "R": 38.0,
+          "predictedStress": 198.023199,
+          "rank": 6,
+          "feasible": true
+        },
+        {
+          "L1": 56.0,
+          "L2": 97.0,
+          "theta1": 149.0,
+          "theta2": 150.0,
+          "R": 38.0,
+          "predictedStress": 198.029572,
+          "rank": 7,
+          "feasible": true
+        },
+        {
+          "L1": 56.0,
+          "L2": 64.0,
+          "theta1": 145.0,
+          "theta2": 147.0,
+          "R": 39.0,
+          "predictedStress": 198.952374,
+          "rank": 8,
+          "feasible": true
+        },
+        {
+          "L1": 57.0,
+          "L2": 68.0,
+          "theta1": 144.0,
+          "theta2": 147.0,
+          "R": 37.0,
+          "predictedStress": 199.004367,
+          "rank": 9,
+          "feasible": true
+        },
+        {
+          "L1": 59.0,
+          "L2": 58.0,
+          "theta1": 146.0,
+          "theta2": 143.0,
+          "R": 38.0,
+          "predictedStress": 199.285573,
+          "rank": 10,
+          "feasible": true
+        }
+      ],
+      "history": [
+        {
+          "iteration": 1,
+          "bestStress": 232.743647
+        },
+        {
+          "iteration": 2,
+          "bestStress": 232.743647
+        },
+        {
+          "iteration": 3,
+          "bestStress": 232.743647
+        },
+        {
+          "iteration": 4,
+          "bestStress": 232.743647
+        },
+        {
+          "iteration": 5,
+          "bestStress": 232.743647
+        },
+        {
+          "iteration": 6,
+          "bestStress": 230.0916
+        },
+        {
+          "iteration": 7,
+          "bestStress": 230.0916
+        },
+        {
+          "iteration": 8,
+          "bestStress": 211.780991
+        },
+        {
+          "iteration": 9,
+          "bestStress": 202.320478
+        },
+        {
+          "iteration": 10,
+          "bestStress": 202.320478
+        },
+        {
+          "iteration": 11,
+          "bestStress": 202.320478
+        },
+        {
+          "iteration": 12,
+          "bestStress": 201.683484
+        },
+        {
+          "iteration": 13,
+          "bestStress": 201.683484
+        },
+        {
+          "iteration": 14,
+          "bestStress": 201.683484
+        },
+        {
+          "iteration": 15,
+          "bestStress": 199.004367
+        },
+        {
+          "iteration": 16,
+          "bestStress": 199.004367
+        },
+        {
+          "iteration": 17,
+          "bestStress": 197.033509
+        },
+        {
+          "iteration": 18,
+          "bestStress": 197.033509
+        },
+        {
+          "iteration": 19,
+          "bestStress": 197.033509
+        },
+        {
+          "iteration": 20,
+          "bestStress": 196.373154
+        }
+      ],
+      "iterations": 20,
+      "modelName": "aero_pipe_kriging.pkl",
+      "modelType": "Kriging / Gaussian Process",
+      "objectiveName": "predictedStress",
+      "objectiveUnit": "MPa",
+      "errorMessage": ""
+    },
+    "source": "python/project2/app/services/surrogate_solver.py",
+    "modelSource": "python/project2/models/aero_pipe_kriging.pkl",
+    "note": "本组候选方案由代理模型按固定输入预先计算，独立于任务 31 和 38。浏览器不会按当前参数重新求解，候选方案未经新的 CAD 建模或 ANSYS 仿真验证。"
+  },
+  "excludedSimulations": [
+    {
+      "taskId": 32,
+      "status": "FAILED",
+      "reason": "计算失败，应力和变形记录均为零，不纳入结果展示。"
+    },
+    {
+      "taskId": 39,
+      "status": "PREPARED",
+      "reason": "仅完成求解准备，尚无有效结果。"
+    }
+  ]
+}
